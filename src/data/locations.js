@@ -4,8 +4,80 @@
 
 export const CITIES = [
   {
-    city: 'Gurugram',
-    aliases: ['gurgaon'],
+    city: 'Chandigarh',
+    aliases: ['chd'],
+    localities: [
+      { name: 'Sector 17', slug: 'sector-17' },
+      { name: 'Sector 22', slug: 'sector-22' },
+      { name: 'Sector 34', slug: 'sector-34' },
+      { name: 'Sector 43', slug: 'sector-43' },
+      { name: 'Manimajra', slug: 'manimajra' },
+      { name: 'Industrial Area', slug: 'industrial-area' },
+      { name: 'IT Park Chandigarh', slug: 'it-park-chandigarh' },
+    ],
+  },
+  {
+    city: 'Mohali',
+    aliases: ['sas nagar'],
+    localities: [
+      { name: 'Aerocity', slug: 'aerocity' },
+      { name: 'Sector 70', slug: 'sector-70' },
+      { name: 'Sector 82 IT City', slug: 'sector-82-it-city' },
+      { name: 'Airport Road Mohali', slug: 'airport-road-mohali' },
+      { name: 'Kharar Road', slug: 'kharar-road' },
+      { name: 'Sunny Enclave', slug: 'sunny-enclave' },
+      { name: 'Phase 8 Industrial Area', slug: 'phase-8-industrial-area' },
+    ],
+  },
+  {
+    city: 'New Chandigarh',
+    aliases: ['mullanpur'],
+    localities: [
+      { name: 'Mullanpur', slug: 'mullanpur' },
+      { name: 'Omaxe New Chandigarh', slug: 'omaxe-new-chandigarh' },
+      { name: 'Eco City 1', slug: 'eco-city-1' },
+      { name: 'Eco City 2', slug: 'eco-city-2' },
+      { name: 'Siswan Road', slug: 'siswan-road' },
+    ],
+  },
+  {
+    city: 'Panchkula',
+    localities: [
+      { name: 'Sector 20 Panchkula', slug: 'sector-20-panchkula' },
+      { name: 'Sector 5 Panchkula', slug: 'sector-5-panchkula' },
+      { name: 'Sector 25 Panchkula', slug: 'sector-25-panchkula' },
+      { name: 'Mansa Devi Complex', slug: 'mansa-devi-complex' },
+      { name: 'Kalka Road', slug: 'kalka-road' },
+      { name: 'Pinjore', slug: 'pinjore' },
+    ],
+  },
+  {
+    city: 'Zirakpur',
+    localities: [
+      { name: 'VIP Road', slug: 'vip-road' },
+      { name: 'Patiala Road', slug: 'patiala-road' },
+      { name: 'Chandigarh Ambala Highway', slug: 'chandigarh-ambala-highway' },
+      { name: 'Baltana', slug: 'baltana' },
+      { name: 'Peer Muchalla', slug: 'peer-muchalla' },
+      { name: 'Dhakoli', slug: 'dhakoli' },
+      { name: 'Lohgarh', slug: 'lohgarh' },
+    ],
+  },
+  {
+    city: 'Ambala',
+    aliases: ['ambala cantt'],
+    localities: [
+      { name: 'Ambala Cantt', slug: 'ambala-cantt' },
+      { name: 'Ambala City', slug: 'ambala-city' },
+      { name: 'Barara Road', slug: 'barara-road' },
+      { name: 'Naraingarh Road', slug: 'naraingarh-road' },
+      { name: 'Chandigarh Road Ambala', slug: 'chandigarh-road-ambala' },
+      { name: 'Shahzadpur', slug: 'shahzadpur' },
+    ],
+  },
+  {
+    city: 'Gurgaon',
+    aliases: ['gurugram'],
     localities: [
       { name: 'Golf Course Road', slug: 'golf-course-road' },
       { name: 'Golf Course Extension Road', slug: 'golf-course-extension-road', aliases: ['gcer', 'golf course ext'] },
@@ -133,7 +205,7 @@ export const placeOf = (p = {}) => {
     loc?.city ||
     CITIES.find(c => [c.city, ...(c.aliases || [])].some(k => has(text, norm(k))))?.city ||
     null
-  return { locality: p.locality || loc?.name || '', city: p.city || city || '' }
+  return { locality: p.locality || loc?.name || '', city: (p.city && findCity(p.city)?.city) || p.city || city || '' }
 }
 
 export const localitiesOf = (city) => CITIES.find(c => c.city === city)?.localities || []

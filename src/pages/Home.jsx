@@ -5,7 +5,6 @@ import Header from '../components/Header'
 import Hero from '../components/Hero'
 import SearchSection from '../components/SearchSection'
 import PropertyCard from '../components/PropertyCard'
-import PremiumAutoSlider from '../components/image-slider'
 import RecommendedProperties from '../components/RecommendedProperties'
 import TrendingProjects from '../components/TrendingProjects'
 import DeveloperSection from '../components/DeveloperSection'
@@ -293,7 +292,7 @@ export default function Home(){
               color: '#6b7280'
             }}
           >
-            Loading Homwisor luxury...
+            Loading Mayadhar Estate luxury...
           </div>
 
           <style>
@@ -400,7 +399,7 @@ export default function Home(){
     {
       name: 'Studio',
       sub: 'Apartment',
-      place: 'in Gurugram',
+      place: 'in Chandigarh',
       count: '320+ Properties',
       dark: false,
       img:
@@ -409,7 +408,7 @@ export default function Home(){
 
     {
       name: '1 BHK',
-      sub: 'in Gurugram',
+      sub: 'in Chandigarh',
       count: '980+ Properties',
       dark: false,
       img:
@@ -418,7 +417,7 @@ export default function Home(){
 
     {
       name: '2 BHK',
-      sub: 'in Gurugram',
+      sub: 'in Chandigarh',
       count: '1,450+ Properties',
       dark: false,
       img:
@@ -427,7 +426,7 @@ export default function Home(){
 
     {
       name: '3 BHK',
-      sub: 'in Gurugram',
+      sub: 'in Chandigarh',
       count: '760+ Properties',
       dark: false,
       img:
@@ -436,7 +435,7 @@ export default function Home(){
 
     {
       name: '4 BHK',
-      sub: 'in Gurugram',
+      sub: 'in Chandigarh',
       count: '410+ Properties',
       dark: false,
       img:
@@ -445,7 +444,7 @@ export default function Home(){
 
     {
       name: '5 BHK',
-      sub: 'in Gurugram',
+      sub: 'in Chandigarh',
       count: '180+ Properties',
       dark: false,
       img:
@@ -454,7 +453,7 @@ export default function Home(){
 
     {
       name: 'Penthouse',
-      sub: 'in Gurugram',
+      sub: 'in Chandigarh',
       count: '95+ Properties',
       dark: true,
       img:
@@ -786,7 +785,7 @@ export default function Home(){
         {/* FLOATING SEARCH BOX */}
 
         <div
-          className="hw-search-overlay"
+          className="hw-search-overlay hw-search-flow"
         >
 
           <SearchSection />
@@ -794,13 +793,6 @@ export default function Home(){
         </div>
 
       </section>
-{/* NEW SLIDER */}
-<section className="hw-new-premium-slider">
-  <PremiumAutoSlider
-    banners={withLinks(banners.slider)}
-  />
-</section>
-
 {/* recommended properties */}
 
 <RecommendedProperties items={withLinks(recommendedCards)} heading={headings.recommended} />
@@ -817,7 +809,6 @@ export default function Home(){
   upcoming={upcoming}
   newlaunch={newlaunch}
   offers={offers}
-  promos={withLinks(banners.small)}
   branded={properties.filter(p => p.category === 'branded').slice(0, 4)}
   luxury={properties.filter(p => p.category === 'luxury').slice(0, 4)}
 />
@@ -846,7 +837,7 @@ export default function Home(){
               color: '#111'
             }}
           >
-            Trending Projects in Gurugram
+            Trending Projects in Chandigarh
           </h2>
 
           <Link
@@ -967,7 +958,7 @@ export default function Home(){
       </section>
       )}
       {/* =========================================
-          WHY CHOOSE HOMWISOR - PREMIUM
+          WHY CHOOSE MAYADHAR ESTATE - PREMIUM
       ========================================= */}
 
       <section

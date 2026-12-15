@@ -6824,7 +6824,7 @@ export default function PropertyDetail() {
       <style>{`
 
       /* =========================================================
-         HOMWISOR TYPOGRAPHY + PROPERTY DETAIL RESPONSIVE FIX
+         MAYADHAR ESTATE TYPOGRAPHY + PROPERTY DETAIL RESPONSIVE FIX
       ========================================================= */
       .property-detail-page,
       .property-detail-page * {

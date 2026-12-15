@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import logo from "../images/logo-homwiser.png";
+import logo from "../images/mayadhar-logo1.png";
 import { BLOG_CATEGORIES } from "../data/blog";
-import { localitiesOf } from "../data/locations";
+import { CITIES } from "../data/locations";
+import { SEARCH_CITIES, SEARCH_BUDGETS } from "../data/searchOptions";
 
 export default function Header() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [searchCity, setSearchCity] = useState("Gurugram");
+  const [searchCity, setSearchCity] = useState(SEARCH_CITIES[0]);
   const [searchText, setSearchText] = useState("");
 
   // Navbar search → Search page (city + text)
@@ -71,218 +72,22 @@ export default function Header() {
      CITIES
   ===================================================== */
 
-  const cities = [
-    {
-      label: "Gurugram",
-      children: [
-        {
-          label: "Southern Peripheral Road (SPR)",
-          link: "/location/southern-peripheral-road",
-        },
-        {
-          label: "Dwarka Expressway",
-          link: "/location/dwarka-expressway",
-        },
-        {
-          label: "New Gurgaon",
-          link: "/location/new-gurgaon",
-        },
-        {
-          label: "Sohna Road",
-          link: "/location/sohna-road",
-        },
-        {
-          label: "Golf Course Road",
-          link: "/location/golf-course-road",
-        },
-        {
-          label: "Golf Course Extension Road",
-          link: "/location/golf-course-extension-road",
-        },
-      ],
-    },
-
-    {
-      label: "Noida",
-      children: [
-        {
-          label: "Noida Expressway",
-          link: "/location/noida-expressway",
-        },
-        {
-          label: "Noida Extension",
-          link: "/location/noida-extension",
-        },
-        {
-          label: "Yamuna Expressway",
-          link: "/location/yamuna-expressway",
-        },
-      ],
-    },
-
-    {
-      label: "New Delhi",
-      children: [
-        {
-          label: "Dwarka",
-          link: "/location/dwarka",
-        },
-        {
-          label: "South Delhi",
-          link: "/location/south-delhi",
-        },
-        {
-          label: "Central Delhi",
-          link: "/location/central-delhi",
-        },
-      ],
-    },
-
-    {
-      label: "Faridabad",
-      children: [
-        {
-          label: "Greater Faridabad",
-          link: "/location/greater-faridabad",
-        },
-        {
-          label: "Mathura Road",
-          link: "/location/mathura-road",
-        },
-        {
-          label: "Suraj Kund",
-          link: "/location/suraj-kund",
-        },
-      ],
-    },
-
-    {
-      label: "Bengaluru",
-      children: [
-        {
-          label: "North Bengaluru",
-          link: "/location/north-bengaluru",
-        },
-        {
-          label: "East Bengaluru",
-          link: "/location/east-bengaluru",
-        },
-        {
-          label: "Sarjapur Road (IT Corridor)",
-          link: "/location/sarjapur-road",
-        },
-        {
-          label: "South Bengaluru",
-          link: "/location/south-bengaluru",
-        },
-        {
-          label: "Hoskote & East Peripheral Belt",
-          link: "/location/hoskote",
-        },
-      ],
-    },
-
-    {
-      label: "Hyderabad",
-      children: [
-        {
-          label: "North Hyderabad",
-          link: "/location/north-hyderabad",
-        },
-        {
-          label: "South Hyderabad",
-          link: "/location/south-hyderabad",
-        },
-        {
-          label: "East Hyderabad",
-          link: "/location/east-hyderabad",
-        },
-        {
-          label: "West Hyderabad",
-          link: "/location/west-hyderabad",
-        },
-      ],
-    },
-
-    {
-      label: "Mumbai",
-      children: [
-        {
-          label: "South Mumbai",
-          link: "/location/south-mumbai",
-        },
-        {
-          label: "Navi Mumbai",
-          link: "/location/navi-mumbai",
-        },
-        {
-          label: "Panvel",
-          link: "/location/panvel",
-        },
-        {
-          label: "Central Mumbai",
-          link: "/location/central-mumbai",
-        },
-        {
-          label: "Kalyan",
-          link: "/location/kalyan",
-        },
-      ],
-    },
-
-    {
-      label: "Pune",
-      children: [
-        {
-          label: "West Pune",
-          link: "/location/west-pune",
-        },
-        {
-          label: "East Pune",
-          link: "/location/east-pune",
-        },
-        {
-          label: "Punawale",
-          link: "/location/punawale",
-        },
-        {
-          label: "South East Pune",
-          link: "/location/south-east-pune",
-        },
-      ],
-    },
-  ];
+  const cities = SEARCH_CITIES.map((c) => ({
+    label: c,
+    link: `/search?city=${encodeURIComponent(c)}`,
+  }));
 
   /* =====================================================
      BUDGET
   ===================================================== */
 
-  const budgets = [
-    {
-      label: "Under 1 Cr",
-      link: "/budget/under-1-cr",
-    },
-    {
-      label: "1 Cr – 4 Cr",
-      link: "/budget/1-cr-4-cr",
-    },
-    {
-      label: "4 Cr – 8 Cr",
-      link: "/budget/4-cr-8-cr",
-    },
-    {
-      label: "8 Cr – 12 Cr",
-      link: "/budget/8-cr-12-cr",
-    },
-    {
-      label: "12 Cr – 16 Cr",
-      link: "/budget/12-cr-16-cr",
-    },
-    {
-      label: "16 Cr Onwards",
-      link: "/budget/16-cr-onwards",
-    },
-  ];
+  const locationGroups = CITIES.filter((c) => SEARCH_CITIES.includes(c.city) && c.localities.length).map((c) => ({
+    label: c.city,
+    link: `/search?city=${encodeURIComponent(c.city)}`,
+    children: c.localities.map((l) => ({ label: l.name, link: `/location/${l.slug}` })),
+  }));
+
+  const budgets = SEARCH_BUDGETS.map((b) => ({ label: b.label, link: `/budget/${b.slug}` }));
 
   /* =====================================================
      PROPERTY TYPE
@@ -415,21 +220,14 @@ export default function Header() {
     {
       label: "Cities",
       type: "mega",
-      data: cities,
+      data: locationGroups,
     },
 
-    // Gurugram's main micro-markets
+    // localities of each city
     {
       label: "Location",
       type: "simple",
-      data: [
-        { label: "Southern Peripheral Road", link: "/location/southern-peripheral-road" },
-        { label: "Dwarka Expressway", link: "/location/dwarka-expressway" },
-        { label: "Sohna Road", link: "/location/sohna-road" },
-        { label: "New Gurugram", link: "/location/new-gurgaon" },
-        { label: "Golf Course Road", link: "/location/golf-course-road" },
-        { label: "Golf Course Extension Road", link: "/location/golf-course-extension-road" },
-      ],
+      data: cities,
     },
 
     {
@@ -464,23 +262,6 @@ export default function Header() {
       ],
     },
     {
-      label: "Dubai",
-      link: "/dubai",
-      cta: true, // gold button, like Sell Property
-      // dropdown: every Dubai locality (data/locations.js) → its Dubai listings
-      type: "simple",
-      data: [
-        { label: "All Dubai Properties", link: "/dubai" },
-        ...localitiesOf("Dubai").map((l) => ({ label: l.name, link: `/location/${l.slug}` })),
-      ],
-    },
-    {
-      label: "Sell Property",
-      link: "/sell",
-      cta: true, // shown as a gold button
-      badge: "FREE", // white pill inside the button
-    },
-    {
       label: "Contact",
       link: "/contact",
     },
@@ -509,7 +290,7 @@ export default function Header() {
           >
             <img
               src={logo}
-              alt="Homwisor"
+              alt="Mayadhar Estate"
               className="hw-logo-image"
             />
           </Link>
@@ -550,14 +331,7 @@ export default function Header() {
                 onChange={(e) => setSearchCity(e.target.value)}
                 aria-label="Select city"
               >
-                <option>Gurugram</option>
-                <option>Noida</option>
-                <option>New Delhi</option>
-                <option>Faridabad</option>
-                <option>Bengaluru</option>
-                <option>Hyderabad</option>
-                <option>Mumbai</option>
-                <option>Pune</option>
+                {SEARCH_CITIES.map((c) => <option key={c}>{c}</option>)}
               </select>
 
               <svg
@@ -1043,9 +817,9 @@ export default function Header() {
           background:
             linear-gradient(
               180deg,
-              rgba(0,0,0,.55),
-              rgba(0,0,0,.15),
-              transparent
+              rgba(0,0,0,.96),
+              rgba(0,0,0,.85),
+              rgba(0,0,0,.6)
             );
 
           font-family:

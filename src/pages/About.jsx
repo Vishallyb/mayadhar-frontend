@@ -105,9 +105,9 @@ export default function About() {
           </h1>
 
           <p>
-            Since 2016, we’ve guided families and investors toward the perfect
-            homes, premium office spaces, and smart real estate opportunities
-            across Gurgaon and Delhi NCR.
+            With 20 years of experience, we help clients make confident property
+            decisions across the Tricity region of Punjab, including Mohali, as
+            well as Gurugram and Noida in the NCR.
           </p>
 
           <div className="about-hero-actions">
@@ -193,9 +193,9 @@ export default function About() {
 
             <div className="image-overlay-card">
 
-              <span>EST. 2016</span>
+              <span>20 YEARS OF EXPERIENCE</span>
 
-              <strong>Homwisor</strong>
+              <strong>Mayadhar Estate</strong>
 
               <small>
                 Real Estate Consultants
@@ -217,19 +217,29 @@ export default function About() {
             </div>
 
             <h2>
-              Property is more than a transaction.
+              About <span>Mayadhar Estate</span>
             </h2>
 
             <p>
-              Homwisor Consultant believes that buying a property is more than
-              just a transaction — it is a life-changing decision connected to
-              dreams, security and future growth.
+              At Mayadhar Estate, we are trusted real estate professionals with
+              20 years of experience in helping clients make confident property
+              decisions. We serve the Tricity region of Punjab, including
+              Mohali, as well as Gurugram and Noida in the NCR.
             </p>
 
             <p>
-              Built on the vision of combining the comfort of a dream home with
-              the wisdom of expert real estate guidance, Homwisor helps clients
-              navigate property opportunities with clarity and confidence.
+              Our approach is built on transparency, responsibility and a
+              strong understanding of the real estate industry. We believe in
+              earning our clients' trust through honest guidance and dedicated
+              service.
+            </p>
+
+            <p>
+              Whether you are looking to make a property investment or explore
+              real estate opportunities, our experienced team is committed to
+              helping you make informed decisions and get the most out of your
+              investment. Our clients' trust and growth will always remain our
+              first priority.
             </p>
 
             <div className="about-points">
@@ -264,6 +274,55 @@ export default function About() {
 
 
       {/* =========================================================
+          MISSION & VISION
+      ========================================================= */}
+
+      <section className="about-section about-values">
+
+        <div className="about-container">
+
+          <div
+            className="values-grid"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}
+          >
+
+            <article className="value-card">
+              <div className="value-top">
+                <span>01</span>
+                <i>↗</i>
+              </div>
+              <h3>Our Mission</h3>
+              <p>
+                Our mission is to provide reliable and transparent real estate
+                guidance, helping clients make informed property decisions with
+                confidence. We aim to build lasting relationships through
+                responsible service, industry experience and a commitment to our
+                clients' growth.
+              </p>
+            </article>
+
+            <article className="value-card">
+              <div className="value-top">
+                <span>02</span>
+                <i>↗</i>
+              </div>
+              <h3>Our Vision</h3>
+              <p>
+                Our vision is to become a trusted name in the real estate
+                industry by consistently delivering honest guidance, building
+                long-term client relationships and helping individuals achieve
+                their property and investment goals.
+              </p>
+            </article>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      {/* =========================================================
           VALUES
       ========================================================= */}
 
@@ -278,7 +337,7 @@ export default function About() {
             </div>
 
             <h2>
-              Principles that shape <span>Homwisor.</span>
+              Principles that shape <span>Mayadhar Estate.</span>
             </h2>
 
             <p>
@@ -565,7 +624,7 @@ export default function About() {
             </h2>
 
             <p>
-              Speak with the Homwisor team for property guidance tailored
+              Speak with the Mayadhar Estate team for property guidance tailored
               to your requirements.
             </p>
 
@@ -2491,4 +2550,4 @@ export default function About() {
 
     </div>
   );
-}
+}

@@ -146,7 +146,7 @@ export default function Hero({ banners = [] }) {
         .hw-hero {
           position: relative;
           width: 100%;
-          height: 430px;
+          height: 560px;
           overflow: visible;
           background: #080808;
           color: #fff;
@@ -564,7 +564,7 @@ export default function Hero({ banners = [] }) {
         @media (min-width: 1400px) {
 
           .hw-hero {
-            height: 570px;
+            height: 680px;
           }
 
           .hw-title {

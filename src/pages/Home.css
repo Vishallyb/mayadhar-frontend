@@ -120,6 +120,19 @@
   z-index: 999;
 }
 
+@media (min-width: 769px) {
+  .hw-home-hero .hw-search-overlay.hw-search-flow {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: min(960px, calc(100% - 48px)) !important;
+    margin: 24px auto 28px !important;
+  }
+}
+
 
 /* SEARCH PANEL */
 

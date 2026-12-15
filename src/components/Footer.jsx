@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
-import logo from '../images/logo-homwiser.png'
+import logo from '../images/mayadhar-logo1.png'
+import { CONTACT_EMAIL, CONTACT_PHONE, OFFICE_ADDRESS } from '../data/contactInfo'
 const GOLD = '#D4AF37'
 export default function Footer() {
   return (
     <footer style={{ marginTop: 40 }}>
-      {/* Dream Property Banner - as per screenshot, Homwisor palette black→gold */}
+      {/* Dream Property Banner - as per screenshot, Mayadhar Estate palette black→gold */}
       <div style={{ background: 'linear-gradient(130deg, #000000 0%, #2a1a05 40%, #D4AF37 100%)', borderTop: `3px solid ${GOLD}`, borderBottom: '1px solid rgba(0,0,0,.1)' }}>
         <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 16px', gap: 16, flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -17,7 +18,7 @@ export default function Footer() {
             </div>
           </div>
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a href="tel:+919090101401" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#fff', color: '#111', padding: '10px 18px', borderRadius: 10, fontWeight: 800, fontSize: 13, boxShadow: '0 4px 14px rgba(0,0,0,.2)' }}>
+            <a href={`tel:${CONTACT_PHONE.replace(/[^+0-9]/g, '')}`} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#fff', color: '#111', padding: '10px 18px', borderRadius: 10, fontWeight: 800, fontSize: 13, boxShadow: '0 4px 14px rgba(0,0,0,.2)' }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" strokeWidth="1.7"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
               Call Now
             </a>
@@ -33,7 +34,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Main Footer - Homwisor black with gold, structure as per screenshot */}
+      {/* Main Footer - Mayadhar Estate black with gold, structure as per screenshot */}
       <div style={{ background: '#0A0A0A', color: 'rgba(255,255,255,.75)', borderTop: '1px solid #1a1a1a' }}>
         <div className="container" style={{ padding: '36px 16px 18px' }}>
           <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr 1fr 1fr', gap: 24 }} className="footer-grid">
@@ -42,7 +43,7 @@ export default function Footer() {
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                <img
   src={logo}
-  alt="Homwisor"
+  alt="Mayadhar Estate"
   style={{
     width: 145,
     height: 'auto',
@@ -56,18 +57,18 @@ export default function Footer() {
                 Your Gateway to India’s Most Exclusive Real Estate.
               </p>
               <div style={{ display: 'grid', gap: 10, marginTop: 16 }}>
-                <a href="tel:+919090101401" style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'rgba(255,255,255,.85)' }}>
+                <a href={`tel:${CONTACT_PHONE.replace(/[^+0-9]/g, '')}`} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'rgba(255,255,255,.85)' }}>
                   <span style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(212,175,55,.15)', border: '1px solid rgba(212,175,55,.3)', display: 'grid', placeItems: 'center', color: GOLD, flexShrink: 0 }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="1.7"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
                   </span>
-                  +91 90 90 101 401
+                  {CONTACT_PHONE}
                 </a>
-                <a href="mailto:support@homwisor.com" style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'rgba(255,255,255,.85)' }}>
+                {CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, color: 'rgba(255,255,255,.85)' }}>
                   <span style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(212,175,55,.15)', border: '1px solid rgba(212,175,55,.3)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="1.7"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
                   </span>
-                  support@homwisor.com
-                </a>
+                  {CONTACT_EMAIL}
+                </a>}
                 {/* <div style={{ display: 'flex', gap: 10, fontSize: 13, color: 'rgba(255,255,255,.65)' }}>
                   <span style={{ width: 28, height: 28, borderRadius: '50%', background: 'rgba(212,175,55,.15)', border: '1px solid rgba(212,175,55,.3)', display: 'grid', placeItems: 'center', color: GOLD, flexShrink: 0, marginTop: 1 }}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="1.7"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
@@ -107,7 +108,7 @@ export default function Footer() {
                       <circle cx="12" cy="10" r="3" />
                     </svg>
                   </span>
-                  <span>Unit no : 704 , Sohna Road , ILD Trade Centre, Gurugram , Haryana , 122018</span>
+                  <span>{OFFICE_ADDRESS}</span>
                 </div>
               </div>
             </div>
@@ -115,7 +116,7 @@ export default function Footer() {
           </div>
 
           <div style={{ borderTop: '1px solid #1a1a1a', marginTop: 28, paddingTop: 14, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, fontSize: 12, color: 'rgba(255,255,255,.45)' }}>
-            <span>© 2026 Homwisor.com — YOUR CHOOSEN ONE, All rights reserved. | RERA Registered</span>
+            <span>© 2026 Mayadhar Estate — YOUR CHOOSEN ONE, All rights reserved. | RERA Registered</span>
             <span style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
 
   {/* Facebook */}

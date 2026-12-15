@@ -3,6 +3,12 @@ import { getToken, clearSession } from './auth'
 
 // VITE_API_URL may be given with or without the trailing /api — normalise it
 const envUrl = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+if (envUrl.toLowerCase().includes('homwisor')) {
+  throw new Error('VITE_API_URL must point to the Mayadhar Estate backend, not HomWisor')
+}
+if (import.meta.env.PROD && !envUrl) {
+  throw new Error('VITE_API_URL must point to the Mayadhar Estate backend in production')
+}
 const baseURL = envUrl ? (envUrl.endsWith('/api') ? envUrl : envUrl + '/api') : '/api'
 
 const API = axios.create({

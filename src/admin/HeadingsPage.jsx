@@ -71,7 +71,7 @@ export function HeadingsPage({ run, go }) {
               <div className="hwd-form-grid">
                 <Field label="Heading" full><Input value={v.heading} onChange={set(d.key, 'heading')} placeholder={d.heading} maxLength={160} /></Field>
                 <Field label="Gold words" hint="Shown in gold. If these words aren't in the heading, they're added at the end.">
-                  <Input value={v.highlight} onChange={set(d.key, 'highlight')} placeholder={v.heading.trim() ? 'e.g. Gurugram' : d.highlight || 'none'} maxLength={80} />
+                  <Input value={v.highlight} onChange={set(d.key, 'highlight')} placeholder={v.heading.trim() ? 'e.g. Chandigarh' : d.highlight || 'none'} maxLength={80} />
                 </Field>
                 {!d.noEyebrow
                   ? <Field label="Small label above"><Input value={v.eyebrow} onChange={set(d.key, 'eyebrow')} placeholder={d.eyebrow} maxLength={60} /></Field>

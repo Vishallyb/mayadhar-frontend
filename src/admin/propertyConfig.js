@@ -10,7 +10,7 @@ export const CATEGORIES = [
     id: 'trending',
     label: 'Trending',
     icon: '🔥',
-    shows: 'Homepage → "Trending Projects in Gurugram"',
+    shows: 'Homepage → "Trending Projects in Chandigarh"',
     defaultType: 'Apartment',
     status: 'Trending',
   },
@@ -18,7 +18,7 @@ export const CATEGORIES = [
     id: 'upcoming',
     label: 'Upcoming',
     icon: '🗓️',
-    shows: 'Homepage → "Upcoming Projects in Gurugram" (4 newest)',
+    shows: 'Homepage → "Upcoming Projects in Chandigarh" (4 newest)',
     defaultType: 'Apartment',
     status: 'Upcoming',
   },
@@ -26,7 +26,7 @@ export const CATEGORIES = [
     id: 'newlaunch',
     label: 'New Launch',
     icon: '🚀',
-    shows: 'Homepage → "New Launch Projects in Gurugram" (4 newest)',
+    shows: 'Homepage → "New Launch Projects in Chandigarh" (4 newest)',
     defaultType: 'Apartment',
     status: 'New Launch',
   },
@@ -48,14 +48,14 @@ export const CATEGORIES = [
     id: 'commercial',
     label: 'Commercial',
     icon: '🏢',
-    shows: 'Homepage → "Commercial Projects in Gurugram" (4 newest)',
+    shows: 'Homepage → "Commercial Projects in Chandigarh" (4 newest)',
     defaultType: 'Commercial',
   },
   {
     id: 'sco',
     label: 'SCO',
     icon: '🏬',
-    shows: 'Homepage → "SCO Projects in Gurugram" (4 newest)',
+    shows: 'Homepage → "SCO Projects in Chandigarh" (4 newest)',
     defaultType: 'SCO',
   },
   {
@@ -72,7 +72,7 @@ export const categoryById = (id) => CATEGORIES.find(c => c.id === id) || CATEGOR
 
 // Must match the Property model's "type" list on the backend
 // Built-in property types. A property can have several; admins can add more in the form.
-export const TYPES = ['Apartment', 'Residential', 'Villa', 'Builder Floor', 'Builder Plots', 'Plots', 'Deendayal Plots', 'Normal Plots', 'Farmhouse', 'Commercial', 'Retail', 'SCO']
+export const TYPES = ['Apartment', 'Residential', 'Villa', 'Builder Floor', 'Builder Plots', 'Plots', 'Land', 'Deendayal Plots', 'Normal Plots', 'Farmhouse', 'Commercial', 'Retail', 'SCO']
 
 export const STATUSES = ['New Launch', 'Upcoming', 'Under Construction', 'Ready to Move', 'Trending']
 
@@ -92,7 +92,7 @@ export const emptyProperty = {
   seoDescription: '',
   developer: '',
   location: '',
-  city: 'Gurugram',
+  city: 'Chandigarh',
   locality: '',
   address: '',
   type: 'Apartment',
@@ -202,7 +202,7 @@ export const toForm = (p) => {
   f.type = f.types[0]
   // split the stored address into city / locality / sector
   const place = placeOf(p)
-  f.city = place.city || 'Gurugram'
+  f.city = place.city || 'Chandigarh'
   f.locality = place.locality
   f.address = String(p.location || '')
     .split(',').map(s => s.trim()).filter(Boolean)

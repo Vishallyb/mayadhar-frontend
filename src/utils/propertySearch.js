@@ -4,6 +4,7 @@
 // type=Apartment | luxury-villas | "Plots / Land" | Branded, bhk=3 BHK, status=new-launch …
 
 import { findLocality, findCity, placeOf } from '../data/locations'
+import { SEARCH_BUDGETS } from '../data/searchOptions'
 
 const norm = (s = '') => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
@@ -36,16 +37,17 @@ export const parseBudget = (value) => {
   return { min: Math.min(nums[0], nums[1]), max: Math.max(nums[0], nums[1]) }
 }
 
+const crLabel = (n) => (n < 1 ? `${Math.round(n * 100)} L` : `${n} Cr`)
 export const budgetLabel = (b) => {
   if (!b) return ''
-  if (b.min === 0) return `Under ₹${b.max} Cr`
-  if (b.max === Infinity) return `₹${b.min} Cr+`
-  return `₹${b.min} – ${b.max} Cr`
+  if (b.min === 0) return `Under ₹${crLabel(b.max)}`
+  if (b.max === Infinity) return `₹${crLabel(b.min)}+`
+  return `₹${crLabel(b.min)} – ${crLabel(b.max)}`
 }
 
 // Search filter choices — the search sidebar and Admin → SEO Pages use the same lists
 export const TYPE_OPTIONS = [
-  { group: "Residential", items: [["Apartment", "Apartment"], ["Villa", "Villa"], ["Builder Floor", "Builder Floor"], ["Penthouse", "Penthouse"], ["Builder Plots", "Builder Plots"], ["Plots", "Residential Plots"], ["Deendayal Plots", "Deendayal Plots"], ["Normal Plots", "Normal Plots"], ["Farmhouse", "Farmhouse"]] },
+  { group: "Residential", items: [["Residential", "All Residential"], ["Apartment", "Apartment"], ["Villa", "Villa"], ["Builder Floor", "Builder Floor"], ["Penthouse", "Penthouse"], ["Builder Plots", "Builder Plots"], ["Plots", "Residential Plots"], ["Deendayal Plots", "Deendayal Plots"], ["Normal Plots", "Normal Plots"], ["Farmhouse", "Farmhouse"], ["Lands", "Lands"]] },
   { group: "Commercial", items: [["Commercial", "All Commercial"], ["Retail", "Retail / Shops"], ["SCO", "SCO Plots"]] },
   { group: "Collections", items: [["Luxury", "Luxury Homes"], ["Branded", "Branded Residences"]] },
 ];
@@ -56,14 +58,7 @@ export const CATEGORY_OPTIONS = [
 export const BHK_OPTIONS = ["Studio", "1 BHK", "2 BHK", "3 BHK", "4 BHK", "5 BHK"];
 
 // Options shown in the Search page budget filter
-export const BUDGETS = [
-  { value: 'under-1-cr', label: 'Under ₹1 Cr' },
-  { value: '1-cr-4-cr', label: '₹1 – 4 Cr' },
-  { value: '4-cr-8-cr', label: '₹4 – 8 Cr' },
-  { value: '8-cr-12-cr', label: '₹8 – 12 Cr' },
-  { value: '12-cr-16-cr', label: '₹12 – 16 Cr' },
-  { value: '16-cr-onwards', label: '₹16 Cr+' },
-]
+export const BUDGETS = SEARCH_BUDGETS
 
 /* ---------------- TYPES ---------------- */
 
@@ -71,6 +66,7 @@ export const BUDGETS = [
 // Older properties only have the single "type" field.
 export const typesOf = (p) => (Array.isArray(p?.types) && p.types.length ? p.types : [p?.type || p?.propertyType]).filter(Boolean)
 
+const LANDS = ['land', 'lands', 'agricultural land', 'farm land']
 const RESIDENTIAL = ['apartment', 'villa', 'builder floor', 'plots', 'farmhouse', 'builder plots', 'deendayal plots', 'normal plots']
 const COMMERCIAL = ['commercial', 'retail', 'sco']
 const BRANDS = ['trump', 'elie saab', 'brabus', 'franck', 'muller', 'tonino', 'armani', 'branded', 'oberoi', 'dlf privana', 'versace', 'lamborghini']
@@ -105,8 +101,10 @@ export const typeMatcher = (raw) => {
     'deendayal plots': p => is(p, 'deendayal plots') || /deendayal|ddjay/.test(text(p)),
     'normal plots': p => is(p, 'normal plots') || (is(p, 'plots') && !/deendayal|ddjay/.test(text(p))),
     'builder plots': p => is(p, 'builder plots') || /builder plot/.test(text(p)),
-    'plots': p => is(p, 'plots'),
-    'plots land': p => is(p, 'plots'),
+    'plots': p => is(p, 'plots', 'builder plots', 'deendayal plots', 'normal plots'),
+    'plots land': p => is(p, 'plots', 'builder plots', 'deendayal plots', 'normal plots', ...LANDS),
+    'lands': p => is(p, ...LANDS) || /\bland\b/.test(norm(`${typesOf(p).join(' ')} ${p.propertyTypeDetail}`)),
+    'land': p => is(p, ...LANDS),
     'sco plots': p => is(p, 'sco') || p.category === 'sco',
     'sco': p => is(p, 'sco') || p.category === 'sco',
     'branded': p => p.category === 'branded' || isBranded(p),
@@ -251,7 +249,7 @@ export const applyFilters = (properties, f, { offerTitles = [] } = {}) => {
 const TYPE_LABELS = {
   'apartment': 'Apartments', 'villa': 'Villas', 'villas': 'Villas', 'luxury villas': 'Luxury Villas',
   'builder floor': 'Builder Floors', 'independent floors': 'Independent Floors', 'farmhouse': 'Farmhouses',
-  'plots': 'Plots', 'plots land': 'Plots & Land', 'residential plots': 'Residential Plots',
+  'plots': 'Plots', 'lands': 'Lands', 'land': 'Lands', 'plots land': 'Plots & Land', 'residential plots': 'Residential Plots',
   'deendayal plots': 'Deendayal Plots', 'normal plots': 'Normal Plots', 'builder plots': 'Builder Plots',
   'pent house': 'Penthouses', 'penthouse': 'Penthouses',
   'residential': 'Residential Projects', 'residential projects': 'Residential Projects',
@@ -265,6 +263,6 @@ export const resultsTitle = (f) => {
   const bits = []
   if (f.bhk) bits.push(/bhk|studio/i.test(f.bhk) ? f.bhk : `${f.bhk} BHK`)
   bits.push(f.type ? (TYPE_LABELS[norm(f.type)] || f.type) : 'Properties')
-  const where = f.locality || f.city || (String(f.category).toLowerCase() === 'dubai' ? 'Dubai' : 'Gurugram')
+  const where = f.locality || f.city || (String(f.category).toLowerCase() === 'dubai' ? 'Dubai' : 'Gurgaon')
   return `${bits.join(' ')} in ${where}`
 }

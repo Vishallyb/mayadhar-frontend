@@ -16,14 +16,14 @@ export default function TermsAndConditions() {
         <div className="terms-hero-overlay" />
 
         <div className="terms-hero-content">
-          <span className="terms-eyebrow">HOMWISOR CONSULTANTS PVT. LTD.</span>
+          <span className="terms-eyebrow">MAYADHAR ESTATE CONSULTANTS PVT. LTD.</span>
 
           <h1>
             Terms & <span>Conditions.</span>
           </h1>
 
           <p>
-            Please read these terms carefully before using the Homwisor
+            Please read these terms carefully before using the Mayadhar Estate
             website, property listings, enquiry services and real estate
             consultation services.
           </p>
@@ -39,7 +39,7 @@ export default function TermsAndConditions() {
             <div className="terms-sidebar-card">
               <span>ON THIS PAGE</span>
               <a href="#acceptance">Acceptance of Terms</a>
-              <a href="#about">About Homwisor</a>
+              <a href="#about">About Mayadhar Estate</a>
               <a href="#use">Use of Website</a>
               <a href="#listings">Property Listings</a>
               <a href="#enquiries">Enquiries & Communication</a>
@@ -64,8 +64,8 @@ export default function TermsAndConditions() {
 
               <p>
                 These Terms and Conditions ("Terms") govern your access to and
-                use of the Homwisor website and related services operated by
-                Homwisor Consultant Private Limited ("Homwisor", "we", "us",
+                use of the Mayadhar Estate website and related services operated by
+                Mayadhar Estate Private Limited ("Mayadhar Estate", "we", "us",
                 or "our").
               </p>
 
@@ -78,17 +78,17 @@ export default function TermsAndConditions() {
             </div>
 
             <section id="about">
-              <h3>1. About Homwisor</h3>
+              <h3>1. About Mayadhar Estate</h3>
               <p>
-                Homwisor is a Gurugram-based real estate platform and agency
+                Mayadhar Estate is a Gurugram-based real estate platform and agency
                 that helps property buyers, sellers, tenants and landlords
                 connect and transact with greater confidence. Our services
                 include property search and listings, buyer and seller
                 facilitation, market guidance and real estate advisory.
               </p>
               <p>
-                Homwisor's public company information states that the business
-                operates as Homwisor Consultant Private Limited and is
+                Mayadhar Estate's public company information states that the business
+                operates as Mayadhar Estate Private Limited and is
                 registered as a real estate agent with the Haryana Real Estate
                 Regulatory Authority (HARERA), Gurugram.
               </p>
@@ -136,7 +136,7 @@ export default function TermsAndConditions() {
                 details may change without prior notice.
               </p>
               <p>
-                A listing or enquiry on Homwisor does not by itself constitute
+                A listing or enquiry on Mayadhar Estate does not by itself constitute
                 an offer, reservation, allotment, sale agreement or guarantee
                 of availability.
               </p>
@@ -145,7 +145,7 @@ export default function TermsAndConditions() {
             <section id="enquiries">
               <h3>4. Property Enquiries & Communication</h3>
               <p>
-                When you submit an enquiry, you authorize Homwisor and
+                When you submit an enquiry, you authorize Mayadhar Estate and
                 relevant property or service representatives to contact you
                 regarding the enquiry through phone, email, WhatsApp or other
                 appropriate communication channels.
@@ -160,7 +160,7 @@ export default function TermsAndConditions() {
             <section id="accuracy">
               <h3>5. Accuracy of Information</h3>
               <p>
-                Homwisor aims to provide useful and current property
+                Mayadhar Estate aims to provide useful and current property
                 information, but information on the website may contain
                 errors, omissions, outdated details or information supplied by
                 third parties.
@@ -177,9 +177,9 @@ export default function TermsAndConditions() {
             <section id="transactions">
               <h3>6. Property Transactions</h3>
               <p>
-                Homwisor may facilitate introductions, property visits,
+                Mayadhar Estate may facilitate introductions, property visits,
                 communication and other real estate assistance. Unless
-                expressly agreed otherwise in writing, Homwisor is not the
+                expressly agreed otherwise in writing, Mayadhar Estate is not the
                 seller, developer, owner or legal representative of every
                 property displayed on the website.
               </p>
@@ -198,7 +198,7 @@ export default function TermsAndConditions() {
             <section id="rera">
               <h3>7. Regulatory & RERA Information</h3>
               <p>
-                Homwisor's public company information identifies the business
+                Mayadhar Estate's public company information identifies the business
                 as a HARERA-registered real estate agent and states that it
                 facilitates transactions in accordance with the Real Estate
                 (Regulation and Development) Act, 2016 and applicable Haryana
@@ -217,7 +217,7 @@ export default function TermsAndConditions() {
                 Unless otherwise stated, the website's design, branding,
                 logos, text, graphics, photographs, layout, software and
                 other original materials are owned by or licensed to
-                Homwisor.
+                Mayadhar Estate.
               </p>
               <p>
                 You may view and use the website for personal and legitimate
@@ -237,7 +237,7 @@ export default function TermsAndConditions() {
               </p>
               <p>
                 Third-party services are governed by their own terms and
-                policies. Homwisor is not responsible for the independent
+                policies. Mayadhar Estate is not responsible for the independent
                 operation, availability, content or privacy practices of
                 third-party websites and services.
               </p>
@@ -248,12 +248,12 @@ export default function TermsAndConditions() {
               <p>
                 The website and its information are provided for general
                 property-search, information and consultation purposes.
-                Homwisor does not guarantee that the website or every piece of
+                Mayadhar Estate does not guarantee that the website or every piece of
                 information will always be complete, current, uninterrupted
                 or error-free.
               </p>
               <p>
-                To the extent permitted by applicable law, Homwisor will not
+                To the extent permitted by applicable law, Mayadhar Estate will not
                 be responsible for losses arising solely from reliance on
                 unverified property information, third-party information,
                 changes in property availability or pricing, transaction
@@ -278,7 +278,7 @@ export default function TermsAndConditions() {
             <section id="changes">
               <h3>12. Changes to These Terms</h3>
               <p>
-                Homwisor may update these Terms from time to time to reflect
+                Mayadhar Estate may update these Terms from time to time to reflect
                 changes to the website, services, business practices or
                 applicable legal requirements.
               </p>
@@ -295,7 +295,7 @@ export default function TermsAndConditions() {
               <h3>Questions about these Terms?</h3>
               <p>
                 If you have questions about these Terms and Conditions or
-                Homwisor's services, please contact the company using the
+                Mayadhar Estate's services, please contact the company using the
                 information below.
               </p>
 
@@ -321,7 +321,7 @@ export default function TermsAndConditions() {
 
             <div className="terms-note">
               <strong>Important:</strong> This page is a website terms
-              template prepared from Homwisor's publicly available company
+              template prepared from Mayadhar Estate's publicly available company
               information and the requested website context. It should be
               reviewed by the company's legal counsel and aligned with its
               actual contracts, services, policies and applicable laws before

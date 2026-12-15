@@ -3,7 +3,7 @@ import API from '../utils/api'
 import { Icon } from './ui'
 import { ImageUpload } from './ImageUpload'
 import DataList, { Drawer } from './DataList'
-import { localitiesOf } from '../data/locations'
+import { CITIES } from '../data/locations'
 import { BUDGETS } from '../utils/propertySearch'
 import { propertyUrl } from '../utils/slug'
 
@@ -144,7 +144,7 @@ export function SnapsPage({ snaps, run }) {
             <div className="hwd-form-grid">
               <Field label="Title *" full><Input value={f.title} onChange={set('title')} placeholder="e.g. Oberoi Realty 360 North" /></Field>
               <Field label="Developer"><Input value={f.developer} onChange={set('developer')} placeholder="e.g. Oberoi Realty" /></Field>
-              <Field label="Location"><Input value={f.location} onChange={set('location')} placeholder="e.g. Sector 66, Gurugram" /></Field>
+              <Field label="Location"><Input value={f.location} onChange={set('location')} placeholder="e.g. Sector 66, Chandigarh" /></Field>
               <Field label="Price"><Input value={f.price} onChange={set('price')} placeholder="₹5.20 Cr" /></Field>
               <Field label="Badge"><Input value={f.badge} onChange={set('badge')} placeholder="LUXURY EDITION" /></Field>
               <Field label="Description" full><textarea className="hwa-input no-icon" rows={3} value={f.description} onChange={e => set('description')(e.target.value)} placeholder="Project overview…" /></Field>
@@ -202,7 +202,7 @@ function linkOptions(properties = []) {
       ['/search?category=luxury', 'Luxury projects'],
       ['/property-snaps', 'Property Snaps'],
     ] },
-    { group: 'Locations', items: localitiesOf('Gurugram').map(l => [`/search?location=${l.slug}`, `${l.name}, Gurugram`]) },
+    { group: 'Locations', items: CITIES.flatMap(c => [[`/search?city=${encodeURIComponent(c.city)}`, `All of ${c.city}`], ...c.localities.map(l => [`/search?location=${l.slug}`, `${l.name}, ${c.city}`])]) },
     { group: 'Budget', items: BUDGETS.map(b => [`/search?budget=${b.value}`, b.label]) },
     { group: 'Pages', items: [['/about', 'About us'], ['/contact', 'Contact'], ['/blog', 'Blog']] },
   ]
@@ -343,7 +343,7 @@ export function LocationsPage({ locations, run }) {
   const { f, set } = ed
   return (
     <>
-      <PageHead title="Prime Locations" count={locations.length} sub="The “Gurugram’s Prime Locations” cards on the homepage. Clicking one opens properties in that area.">
+      <PageHead title="Prime Locations" count={locations.length} sub="The “Prime Locations” cards on the homepage. Clicking one opens properties in that area.">
         <button className="hwd-btn gold" onClick={() => ed.openNew()}><Icon.plus /> Add location</button>
       </PageHead>
       <DataList
@@ -421,7 +421,7 @@ export function OffersPage({ offers, run, properties = [] }) {
             <Field label="Project *" full><Input value={f.title} onChange={set('title')} placeholder="e.g. BPTP DownTown 66" /></Field>
             <Field label="Price"><Input value={f.price} onChange={set('price')} placeholder="₹5.20 Cr" /></Field>
             <Field label="Badge"><Input value={f.badge} onChange={set('badge')} placeholder="NAVRATRI SPECIAL" /></Field>
-            <Field label="Location" full><Input value={f.location} onChange={set('location')} placeholder="Sector 66, Gurugram" /></Field>
+            <Field label="Location" full><Input value={f.location} onChange={set('location')} placeholder="Sector 66, Chandigarh" /></Field>
             <Field label="Opens when clicked" full hint="Pick the property this offer is for. Left empty, the card opens a search for the project name.">
               <LinkPicker value={f.link} onChange={set('link')} properties={properties} />
             </Field>
@@ -469,7 +469,7 @@ export function RecommendedPage({ items, run, properties = [] }) {
 
   return (
     <>
-      <PageHead title="Recommended" count={items.length} sub="The “Homwisor Recommended” cards on the homepage. The first 4 are shown, in this order — use ↑ ↓ to reorder.">
+      <PageHead title="Recommended" count={items.length} sub="The “Mayadhar Estate Recommended” cards on the homepage. The first 4 are shown, in this order — use ↑ ↓ to reorder.">
         <button className="hwd-btn gold" onClick={() => ed.openNew()}><Icon.plus /> Add recommended</button>
       </PageHead>
 
@@ -504,7 +504,7 @@ export function RecommendedPage({ items, run, properties = [] }) {
         defaultView="table"
       />
 
-      <Drawer open={ed.open} onClose={ed.close} title={ed.editing ? 'Edit recommended card' : 'Add recommended card'} sub="Shown in the “Homwisor Recommended” section on the homepage." footer={<DrawerFooter ed={ed} saveLabel="Add to Recommended" />}>
+      <Drawer open={ed.open} onClose={ed.close} title={ed.editing ? 'Edit recommended card' : 'Add recommended card'} sub="Shown in the “Mayadhar Estate Recommended” section on the homepage." footer={<DrawerFooter ed={ed} saveLabel="Add to Recommended" />}>
         <form id="hwl-form" onSubmit={ed.save}>
           {!ed.editing && properties.length > 0 && (
             <Field label="Fill from a property (optional)" hint="Copies the name, photo, price, location and link — you can still change anything">
@@ -519,7 +519,7 @@ export function RecommendedPage({ items, run, properties = [] }) {
             <Field label="Name *" full><Input value={f.title} onChange={set('title')} placeholder="e.g. M3M Brabus Residences" /></Field>
             <Field label="Price"><Input value={f.price} onChange={set('price')} placeholder="e.g. ₹20.00 Cr" /></Field>
             <Field label="Badge" hint="Optional pill on the top-left of the card — leave empty for none"><Input value={f.badge} onChange={set('badge')} placeholder="e.g. Hot Deal" /></Field>
-            <Field label="Location" full><Input value={f.location} onChange={set('location')} placeholder="e.g. Sector 58, Golf Course Extension Road, Gurugram" /></Field>
+            <Field label="Location" full><Input value={f.location} onChange={set('location')} placeholder="e.g. Sector 17, Chandigarh" /></Field>
           </div>
           <Field label="Opens when clicked">
             <LinkPicker key={`${ed.editing?.id || 'new'}-${pickerKey}`} value={f.link} onChange={set('link')} properties={properties} />

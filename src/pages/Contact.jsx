@@ -1,6 +1,7 @@
 import { useState } from "react";
 import API from "../utils/api";
 import Header from "../components/Header";
+import { CONTACT_EMAIL, OFFICE_ADDRESS } from '../data/contactInfo'
 import Footer from "../components/Footer";
 
 const GOLD = "#D4AF37";
@@ -158,12 +159,11 @@ export default function Contact() {
                 <div>
                   <span>Email Us</span>
 
-                  <a href="mailto:brejendra@homwisor.com">
-                    brejendra@homwisor.com
-                  </a>
-                  <a href="mailto:birendra.homwisor@gmail.com">
-                    birendra.homwisor@gmail.com
-                  </a>
+                  {CONTACT_EMAIL ? (
+                    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                  ) : (
+                    <p>Use the enquiry form</p>
+                  )}
                 </div>
               </div>
 
@@ -191,7 +191,7 @@ export default function Contact() {
                   <span>Our Office</span>
 
                   <p>
-                    Unit no : 704 , Sohna Road , ILD Trade Centre, Gurugram , Haryana , 122018
+                    {OFFICE_ADDRESS}
                   </p>
                 </div>
               </div>
@@ -1181,7 +1181,7 @@ export default function Contact() {
         }
 
         /* =====================================================
-           HOMWISOR HOME PAGE TYPOGRAPHY MATCH
+           MAYADHAR ESTATE HOME PAGE TYPOGRAPHY MATCH
            Font Family + Font Size
            ===================================================== */
 

@@ -9,7 +9,11 @@ import {
   CATEGORIES, categoryById, TYPES, STATUSES, TAGS, configHint,
   emptyProperty, toPayload, toForm, REQUIRED, composeLocation,
 } from './propertyConfig'
-import { CITIES, localitiesOf, placeOf } from '../data/locations'
+import { CITIES as ALL_CITIES, localitiesOf, placeOf } from '../data/locations'
+import { SEARCH_CITIES } from '../data/searchOptions'
+
+// cities of the website's Location menu (order as in the navbar)
+const CITIES = SEARCH_CITIES.map(c => ALL_CITIES.find(x => x.city === c)).filter(Boolean)
 import { AMENITIES, AmenityIcon } from '../data/amenities'
 import './admin.css'
 import './property-admin.css'
@@ -192,7 +196,7 @@ function PropertyForm({ initial, editingId, counts, onSaved, onCancel, typeOptio
               {customCity ? (
                 <div className="hwp-inline">
                   <input className="hwa-input no-icon" value={f.city} onChange={e => set('city', e.target.value)} placeholder="Type city name" autoFocus />
-                  <button type="button" className="hwa-mini" onClick={() => { setCustomCity(false); setF(p => ({ ...p, city: 'Gurugram', locality: '' })) }}>List</button>
+                  <button type="button" className="hwa-mini" onClick={() => { setCustomCity(false); setF(p => ({ ...p, city: 'Chandigarh', locality: '' })) }}>List</button>
                 </div>
               ) : (
                 <select className="hwa-input no-icon" value={f.city} onChange={e => {
@@ -556,7 +560,7 @@ export default function PropertyManager({ properties, loaded = true, onChange, i
   const [editing, setEditing] = useState(null)
   const [browse, setBrowse] = useState('section')
   const [section, setSection] = useState(initialFilter)
-  const [city, setCity] = useState('Gurugram')
+  const [city, setCity] = useState('Chandigarh')
   const [locality, setLocality] = useState('')
   const [type, setType] = useState('')
   const [notice, setNotice] = useState('')

@@ -17,8 +17,8 @@ export default function Sell() {
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.value }));
 
   useEffect(() => applyMeta({
-    title: "Sell Your Property in Gurugram | Homwisor",
-    description: "List your apartment, villa, plot or commercial property with Homwisor. Get a free valuation and verified buyers.",
+    title: "Sell Your Property in Chandigarh | Mayadhar Estate",
+    description: "List your apartment, villa, plot or commercial property with Mayadhar Estate. Get a free valuation and verified buyers.",
     url: window.location.origin + "/sell",
   }), []);
 
@@ -60,7 +60,7 @@ export default function Sell() {
       <section className="sl-hero">
         <div className="sl-wrap sl-grid">
           <div className="sl-copy">
-            <span className="sl-eyebrow">SELL WITH HOMWISOR</span>
+            <span className="sl-eyebrow">SELL WITH MAYADHAR ESTATE</span>
             <h1>Sell your property <span>faster, at the right price.</span></h1>
             <p>Share a few details and our property expert will call you with a free valuation and a plan to reach verified buyers.</p>
             <ul className="sl-points">
@@ -110,7 +110,7 @@ export default function Sell() {
 
                 {error && <div className="sl-err" role="alert">{error}</div>}
                 <button type="submit" className="sl-submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Get a free valuation →"}</button>
-                <span className="sl-fine">By submitting, you agree to be contacted by Homwisor about your property.</span>
+                <span className="sl-fine">By submitting, you agree to be contacted by Mayadhar Estate about your property.</span>
               </form>
             )}
           </div>

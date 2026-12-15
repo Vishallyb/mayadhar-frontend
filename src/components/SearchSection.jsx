@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { CITIES } from "../data/locations";
+import { SEARCH_CITIES, SEARCH_BUDGETS, SEARCH_TYPES } from "../data/searchOptions";
 
 export default function SearchSection() {
   const navigate = useNavigate();
@@ -189,7 +189,7 @@ export default function SearchSection() {
     { name: "Branded", value: "Branded", icon: BrandedIcon },
     { name: "Luxury", value: "Luxury", icon: LuxuryIcon },
     { name: "Commercial", value: "Commercial", icon: CommercialIcon },
-    { name: "Plots", value: "Plots / Land", icon: LandIcon },
+    { name: "Plots", value: "Plots", icon: LandIcon },
     { name: "Villa", value: "Villa", icon: VillaIcon },
   ];
 
@@ -234,7 +234,7 @@ export default function SearchSection() {
             </span>
             <select value={city} onChange={(e) => setCity(e.target.value)} aria-label="City">
               <option value="">All Cities</option>
-              {CITIES.map((c) => <option key={c.city} value={c.city}>{c.city}</option>)}
+              {SEARCH_CITIES.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </label>
 
@@ -301,12 +301,7 @@ export default function SearchSection() {
               onChange={(e) => setBudget(e.target.value)}
             >
               <option value="">Budget</option>
-              <option value="Under 1 Cr">Under ₹1 Cr</option>
-              <option value="1 Cr - 4 Cr">₹1 Cr - ₹4 Cr</option>
-              <option value="4 Cr - 8 Cr">₹4 Cr - ₹8 Cr</option>
-              <option value="8 Cr - 12 Cr">₹8 Cr - ₹12 Cr</option>
-              <option value="12 Cr - 16 Cr">₹12 Cr - ₹16 Cr</option>
-              <option value="16 Cr Onwards">₹16 Cr Onwards</option>
+              {SEARCH_BUDGETS.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
             </select>
 
             <span className="hw-select-arrow">↓</span>
@@ -334,14 +329,7 @@ export default function SearchSection() {
               onChange={(e) => setType(e.target.value)}
             >
               <option value="">Property Type</option>
-              <option value="Apartment">Apartment</option>
-              <option value="Luxury">Luxury</option>
-              <option value="Branded">Branded</option>
-              <option value="Commercial">Commercial</option>
-              <option value="Plots / Land">Plots</option>
-              <option value="Villa">Villa</option>
-              <option value="Farmhouse">Farmhouse</option>
-              <option value="Builder Floor">Builder Floor</option>
+              {SEARCH_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
             </select>
 
             <span className="hw-select-arrow">↓</span>

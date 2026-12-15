@@ -1,37 +1,33 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment } from "react";
 import { Link } from "react-router-dom";
 
 import PropertyCard from "./PropertyCard";
 
-import s1 from "../images/s4.webp";
-import s2 from "../images/s5.webp";
-import s3 from "../images/s6.webp";
 import './trendingProjects.css'
 import { propertyUrl, currentPropertyLink } from "../utils/slug";
 import BannerLink from "./BannerLink";
 import { brandedFeatureContent } from "../data/brandedFeature";
 import { DEFAULT_HEADINGS, HeadingText } from "../data/homeHeadings";
+import { SEARCH_CITIES, SEARCH_BUDGETS } from "../data/searchOptions";
+import { placeOf, findCity } from "../data/locations";
 
 const GOLD = "#D4AF37";
 const GOLD_DARK = "#9A7418";
 const BLACK = "#090909";
 
-// Makes a linked side ad clickable over its whole area
-const AD_LINK = { position: "absolute", inset: 0, zIndex: 2, display: "block" };
-
-// Order of the homepage sections inside this component (beside the sticky side ad)
+// Order of the homepage sections inside this component.
 const SECTION_ORDER = [
-  "trending",   // Trending Projects in Gurugram
-  "newlaunch",  // New Launch Projects in Gurugram
-  "prime",      // Gurugram's Prime Locations
+  "trending",   // Trending Projects in Chandigarh
+  "newlaunch",  // New Launch Projects in Chandigarh
+  "prime",      // Chandigarh's Prime Locations
   "budget",     // Top Budget Projects
   "branded",    // Branded Residences (+ feature banner)
   "luxury",     // India's Finest Luxury Residences
-  "upcoming",   // Upcoming Projects in Gurugram
+  "upcoming",   // Upcoming Projects in Chandigarh
   "bhk",        // Which BHK suits your lifestyle best? (passed in from Home)
   "festival",   // Best Festival Offer
-  "sco",        // SCO Plots in Gurugram
-  "commercial", // Commercial Projects in Gurugram
+  "sco",        // SCO Plots in Chandigarh
+  "commercial", // Commercial Projects in Chandigarh
 ];
 
 export default function TrendingProjects({
@@ -42,7 +38,6 @@ export default function TrendingProjects({
   upcoming = [],
   newlaunch = [],
   offers = [],
-  promos = [],
   branded = null,
   luxury = null,
   headings = DEFAULT_HEADINGS, // Admin → Homepage Headings
@@ -353,102 +348,19 @@ export default function TrendingProjects({
     },
   ];
 
-  const displayLocations =
-    Array.isArray(locations) && locations.length
-      ? locations.slice(0, 6)
-      : fallbackLocations;
+  // one card per city in the navbar's Location menu; image from Admin → Locations when a card has that
+  // city's name, project count from the listed properties
+  const displayLocations = SEARCH_CITIES.map((city, i) => {
+    const saved = (Array.isArray(locations) ? locations : []).find((l) => findCity(l.name)?.city === city);
+    const n = (Array.isArray(properties) ? properties : []).filter((p) => placeOf(p).city === city).length;
+    return {
+      id: city,
+      name: city,
+      count: n ? `${n} Project${n === 1 ? "" : "s"}` : "Explore Projects",
+      image: saved?.image || fallbackLocations[i % fallbackLocations.length].image,
+    };
+  });
 
-
-  /* =====================================================
-     RIGHT AD SLIDER
-  ===================================================== */
-
-  // Side ad slider = "Small banners" from the admin panel (built-in images if none)
-  const ads = (Array.isArray(promos) ? promos : [])
-    .filter((b) => b?.image)
-    .map((b) => ({ image: b.image, mobileImage: b.mobileImage || "", title: b.title, link: b.link && b.link !== "#" ? b.link : "" }));
-  if (!ads.length) ads.push(...[s1, s2, s3].map((image) => ({ image, title: "", link: "" })));
-
-  const [activeAd, setActiveAd] = useState(0);
-
-
-  useEffect(() => {
-
-    if (ads.length <= 1) {
-      return;
-    }
-
-    const timer = setInterval(() => {
-
-      setActiveAd(
-        (prev) => (prev + 1) % ads.length
-      );
-
-    }, 4500);
-
-    return () => clearInterval(timer);
-
-  }, [ads.length]);
-
-
-  // Side ad slider markup — right column on desktop; on mobile it shows after the Branded section
-  const adSlider = (
-    <div className="hw-ad-slider">
-
-
-      {ads.map((ad, index) => {
-        // phones (2:1, like the hero banner): the ad's mobile image, else the tall ad
-        // shown whole over a blurred copy of itself — see .hw-mobile-ad in trendingProjects.css
-        const img = (
-          <>
-            {!ad.mobileImage && <span className="hw-m-blur" aria-hidden="true" style={{ backgroundImage: `url("${ad.image}")` }} />}
-            <picture>
-              {ad.mobileImage && <source media="(max-width: 768px)" srcSet={ad.mobileImage} />}
-              <img
-                src={ad.image}
-                alt={ad.title || "Homwisor Advertisement"}
-              />
-            </picture>
-          </>
-        );
-        return (
-          <div key={index} className={`hw-ad-frame${index === activeAd ? " active" : ""}${ad.mobileImage ? "" : " hw-ad-nomobile"}`}>
-            {ad.link && index === activeAd
-              ? (/^https?:/i.test(ad.link)
-                  ? <a href={ad.link} target="_blank" rel="noopener noreferrer" style={AD_LINK}>{img}</a>
-                  : <Link to={ad.link} style={AD_LINK}>{img}</Link>)
-              : img}
-          </div>
-        );
-      })}
-
-
-     
-
-      <div className="hw-ad-dots">
-
-        {ads.map((_, index) => (
-
-          <button
-            key={index}
-            type="button"
-            aria-label={`Advertisement ${index + 1}`}
-            className={
-              index === activeAd
-                ? "active"
-                : ""
-            }
-            onClick={() =>
-              setActiveAd(index)
-            }
-          />
-
-        ))}
-
-      </div>
-
-    </div>
-  );
 
   // Offer card link: the property/page chosen in Admin → Festival Offers
   // (kept current if the property's address changed), else a search for its name
@@ -478,43 +390,21 @@ export default function TrendingProjects({
      TOP BUDGET PROJECTS
   ===================================================== */
 
-  const budgetBuckets = [
-    {
-      label: "Under ₹1 Cr",
-      sub: "Great homes within your budget",
-      link: "/search?budget=under-1-cr",
-      img: fallbackLocations[0]?.image || fallbackProperties[0]?.image,
-      icon: "◇",
-    },
-    {
-      label: "₹1 Cr – ₹5 Cr",
-      sub: "Premium living with a smart investment",
-      link: "/search?budget=1-5-cr",
-      img: fallbackLocations[1]?.image || fallbackProperties[1]?.image,
-      icon: "♢",
-    },
-    {
-      label: "₹5 Crore – ₹10 Crore",
-      sub: "Bigger spaces for a better lifestyle",
-      link: "/search?budget=5-10-cr",
-      img: fallbackLocations[2]?.image || fallbackProperties[2]?.image,
-      icon: "♕",
-    },
-    {
-      label: "₹10 Crore – ₹20 Crore",
-      sub: "Exclusive homes for discerning buyers",
-      link: "/search?budget=10-20-cr",
-      img: fallbackLocations[3]?.image || fallbackProperties[3]?.image,
-      icon: "♛",
-    },
-    {
-      label: "₹20 Crore – ₹50 Crore",
-      sub: "Ultra-luxury living redefined",
-      link: "/search?budget=20-50-cr",
-      img: fallbackLocations[4]?.image || fallbackProperties[4]?.image,
-      icon: "▥",
-    },
+  const BUDGET_SUBS = [
+    "Great homes within your budget",
+    "Premium living with a smart investment",
+    "Bigger spaces for a better lifestyle",
+    "Exclusive homes for discerning buyers",
+    "Ultra-luxury living redefined",
   ];
+  const BUDGET_ICONS = ["◇", "♢", "♕", "♛", "▥"];
+  const budgetBuckets = SEARCH_BUDGETS.map((b, i) => ({
+    label: b.label,
+    sub: BUDGET_SUBS[i],
+    link: `/search?budget=${encodeURIComponent(b.value)}`,
+    img: fallbackLocations[i]?.image || fallbackProperties[i]?.image,
+    icon: BUDGET_ICONS[i],
+  }));
 
   // Business sections (SCO + Commercial) share one design
   const renderBusiness = (sec) => sec && sec.items.length > 0 && (
@@ -605,7 +495,7 @@ export default function TrendingProjects({
                             <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z" />
                             <circle cx="12" cy="10" r="2.5" />
                           </svg>
-                          <span>{property.location || property.locality || "Gurugram"}</span>
+                          <span>{property.location || property.locality || "Chandigarh"}</span>
                         </div>
 
                         <div className="hw-card-meta">
@@ -816,7 +706,7 @@ export default function TrendingProjects({
 
                         <span>
                           {property.location ||
-                            "Gurugram"}
+                            "Chandigarh"}
                         </span>
 
                       </div>
@@ -1122,7 +1012,7 @@ export default function TrendingProjects({
                           </svg>
 
                           <span>
-                            {property.location || "Gurugram"}
+                            {property.location || "Chandigarh"}
                           </span>
                         </div>
 
@@ -1315,7 +1205,7 @@ export default function TrendingProjects({
                           </svg>
 
                           <span>
-                            {property.location || "Gurugram"}
+                            {property.location || "Chandigarh"}
                           </span>
 
                         </div>
@@ -1496,7 +1386,7 @@ export default function TrendingProjects({
                     <p>
                       This festive season, unlock
                       exclusive offers on premium
-                      residences across Gurugram.
+                      residences across Chandigarh.
                     </p>
 
                     <div className="hw-festival-perks">
@@ -1529,7 +1419,7 @@ export default function TrendingProjects({
                   </div>
 
                   <div className="hw-festival-banner-brand">
-                    HOMWISOR
+                    MAYADHAR ESTATE
                   </div>
 
                 </div>
@@ -1612,7 +1502,7 @@ export default function TrendingProjects({
                             <span>
                               {offer.location ||
                                 offer.locality ||
-                                "Gurugram"}
+                                "Chandigarh"}
                             </span>
 
                           </div>
@@ -1750,7 +1640,7 @@ export default function TrendingProjects({
                         </svg>
 
                         <span>
-                          {property.location || "Gurugram"}
+                          {property.location || "Chandigarh"}
                         </span>
 
                       </div>
@@ -1834,84 +1724,6 @@ export default function TrendingProjects({
             </section>
             )}
 
- {/* =================================================
-                BRANDED RESIDENCES FEATURE BANNER
-                PREMIUM DESIGN / SAME HOMWISOR STYLE
-            ================================================= */}
-
-            <section className="hw-branded-feature" id="branded">
-              <div className="hw-branded-feature-inner">
-
-                <div className="hw-branded-glow" />
-
-                <div className="hw-branded-copy">
-                  <div className="hw-branded-label" style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                    <span className="hw-section-line" style={{ display: "block", width: 28, height: 1, flex: "0 0 28px", background: GOLD }} />
-                    {bf.eyebrow}
-                    <span className="hw-section-line" style={{ display: "block", width: 28, height: 1, flex: "0 0 28px", background: GOLD }} />
-                  </div>
-
-                  <h2>{bfHeading}</h2>
-
-                  <p>{bf.description}</p>
-
-                  <div className="hw-branded-points">
-                    {bf.points.map((point) => (
-                      <div key={point}>
-                        <span className="hw-branded-point-icon">◆</span>
-                        <span>{point}</span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="hw-branded-actions">
-                    <BannerLink link={currentPropertyLink(bf.primaryLink, properties)} className="hw-branded-primary">
-                      {bf.primaryLabel} <span>→</span>
-                    </BannerLink>
-                    <BannerLink link={currentPropertyLink(bf.secondaryLink, properties)} className="hw-branded-secondary">
-                      {bf.secondaryLabel}
-                    </BannerLink>
-                  </div>
-                </div>
-                  
-                <div className="hw-branded-visual">
-                  <div className="hw-branded-main-image">
-                    <img src={bf.main.image} alt={bf.main.title} />
-
-                    <div className="hw-branded-image-card">
-                      <div>
-                        <small>{bf.main.label}</small>
-                        <strong>{bf.main.title}</strong>
-                      </div>
-                      <BannerLink link={bfMainLink} label={`Explore ${bf.main.title}`}>
-                        EXPLORE <span>→</span>
-                      </BannerLink>
-                    </div>
-                  </div>
-
-                  <BannerLink link={currentPropertyLink(bf.side.link, properties)} label={bf.side.brand || "Branded residence"} className="hw-branded-side-link">
-                  <div className="hw-branded-side-card">
-                    <img src={bf.side.image} alt={bf.side.brand || "Luxury branded residence"} />
-                    {(bf.side.brand || bf.side.footer || bf.side.location) && (
-                      <>
-                        <div className="hw-branded-side-overlay" />
-                        <div className="hw-branded-side-content">
-                          {bf.side.label && <span>{bf.side.label}</span>}
-                          {bf.side.brand && <strong>{bf.side.brand}</strong>}
-                          {bf.side.sub && <small>{bf.side.sub}</small>}
-                          {bf.side.tagline && <em>{bf.side.tagline}</em>}
-                          {bf.side.note && <label>{bf.side.note}</label>}
-                          {bf.side.location && <b>{bf.side.location}</b>}
-                          {bf.side.footer && <div>{bf.side.footer}</div>}
-                        </div>
-                      </>
-                    )}
-                  </div>
-                  </BannerLink>
-                </div>
-
-              </div>
-            </section>
 
       </>
     ),
@@ -2032,7 +1844,7 @@ export default function TrendingProjects({
                         </svg>
 
                         <span>
-                          {property.location || "Gurugram"}
+                          {property.location || "Chandigarh"}
                         </span>
 
                       </div>
@@ -2223,23 +2035,10 @@ export default function TrendingProjects({
             {SECTION_ORDER.map((key) => (
               <Fragment key={key}>
                 {blocks[key] || null}
-                {/* mobile only: the side ad slider, after the Branded section */}
-                {key === "branded" && <div className="hw-mobile-ad">{adSlider}</div>}
               </Fragment>
             ))}
 
           </div>
-
-
-          {/* =================================================
-              RIGHT STICKY SLIDER
-          ================================================= */}
-
-          <aside className="hw-trending-ad">
-
-            {adSlider}
-
-          </aside>
 
         </div>
 

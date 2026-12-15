@@ -2,7 +2,7 @@
 // Built-in content — used until the banner is saved in Admin → Branded Banner,
 // and as the grey placeholders in that form.
 export const BRANDED_FEATURE_DEFAULTS = {
-  eyebrow: 'HOMWISOR',
+  eyebrow: 'MAYADHAR ESTATE',
   heading: 'Where Branded Residences Meet Landmark Architecture',
   highlight: 'Branded Residences',
   description:
@@ -20,7 +20,7 @@ export const BRANDED_FEATURE_DEFAULTS = {
   },
   side: {
     image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&h=900&fit=crop',
-    label: 'HOMWISOR',
+    label: 'MAYADHAR ESTATE',
     brand: 'BRABUS',
     sub: 'RESIDENCES',
     tagline: 'POWER. PRESTIGE. PERFECTION.',

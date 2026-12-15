@@ -5,6 +5,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import LeadPopup from "../components/LeadPopup";
 import { CITIES, localitiesOf } from "../data/locations";
+import { SEARCH_CITIES } from "../data/searchOptions";
 import { propertyUrl } from "../utils/slug";
 import { applyMeta } from "../utils/seo";
 import { loadSeoPages, seoPageParams, sameSearch } from "../utils/seoPages";
@@ -145,13 +146,13 @@ export default function Search({ seoPage = null }) {
     filters.category && ["category", label(CATEGORY_OPTIONS, filters.category)],
   ].filter(Boolean);
 
-  const place = filters.locality || filters.city || (String(filters.category).toLowerCase() === "dubai" ? "Dubai" : "Gurugram");
+  const place = filters.locality || filters.city || (String(filters.category).toLowerCase() === "dubai" ? "Dubai" : "Gurgaon");
   const typeKnown = TYPE_OPTIONS.some((g) => g.items.some(([v]) => v === filters.type));
   const budgetKnown = BUDGETS.some((b) => b.value === filters.budget);
   const statusKnown = STATUSES.includes(filters.status);
   const localityChoices = filters.city
     ? [{ city: filters.city, localities: localitiesOf(filters.city) }]
-    : CITIES;
+    : CITIES.filter((c) => c.localities.length);
 
   /* =====================================================
      SEO — meta tags; a /search?… address that matches an
@@ -173,9 +174,9 @@ export default function Search({ seoPage = null }) {
   useEffect(() => {
     if (match) return;
     return applyMeta({
-      title: seoPage?.metaTitle || `${seoPage?.heading || autoTitle} | Homwisor`,
+      title: seoPage?.metaTitle || `${seoPage?.heading || autoTitle} | Mayadhar Estate`,
       description: seoPage?.metaDescription ||
-        `Explore ${autoTitle.charAt(0).toLowerCase() + autoTitle.slice(1)} — latest prices, floor plans, photos and free site visits with Homwisor.`,
+        `Explore ${autoTitle.charAt(0).toLowerCase() + autoTitle.slice(1)} — latest prices, floor plans, photos and free site visits with Mayadhar Estate.`,
       url: window.location.origin + (seoPage ? `/${seoPage.slug}` : `/search${cleanQs ? `?${cleanQs}` : ""}`),
     });
   }, [seoPage, autoTitle, cleanQs, match]);
@@ -228,7 +229,7 @@ export default function Search({ seoPage = null }) {
     const location =
       property?.location ||
       property?.locality ||
-      "Gurugram";
+      "Gurgaon";
 
     const bhk =
       property?.bhk ||
@@ -475,7 +476,7 @@ export default function Search({ seoPage = null }) {
                 <label>CITY</label>
                 <select value={filters.city} onChange={(e) => setFilter("city", e.target.value)}>
                   <option value="">All Cities</option>
-                  {CITIES.map((c) => <option key={c.city} value={c.city}>{c.city}</option>)}
+                  {CITIES.filter((c) => SEARCH_CITIES.includes(c.city)).map((c) => <option key={c.city} value={c.city}>{c.city}</option>)}
                 </select>
               </div>
 

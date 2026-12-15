@@ -29,7 +29,7 @@ export default function Blog() {
   }, []);
 
   useEffect(() => applyMeta({
-    title: "Real Estate Insights | Homwisor Blog",
+    title: "Real Estate Insights | Mayadhar Estate Blog",
     description: "Property news, market insights, investment ideas and practical guides for Gurgaon and Delhi NCR.",
     url: window.location.origin + "/blog",
   }), []);
@@ -52,7 +52,7 @@ export default function Blog() {
         <div className="blog-hero-overlay" />
 
         <div className="blog-container blog-hero-inner">
-          <div className="blog-eyebrow">HOMWISOR INSIGHTS</div>
+          <div className="blog-eyebrow">MAYADHAR ESTATE INSIGHTS</div>
 
           <h1>
             Real Estate <span>Insights.</span>
@@ -206,7 +206,7 @@ export default function Blog() {
               <h2>Get smarter property insights.</h2>
 
               <p>
-                Follow Homwisor for useful real estate news, property guides
+                Follow Mayadhar Estate for useful real estate news, property guides
                 and market updates.
               </p>
             </div>

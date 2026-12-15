@@ -195,7 +195,7 @@
 @media (min-width: 769px) {
   /* navbar background while it sits on the hero (solid black once scrolled) */
   .hw-header:not(.hw-header-inner-page):not(.hw-header-scrolled) {
-    background: linear-gradient(180deg, rgba(8, 8, 8, .88) 0%, rgba(8, 8, 8, .72) 100%) !important;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .94) 0%, rgba(0, 0, 0, .86) 100%) !important;
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(212, 175, 55, .28) !important;
@@ -205,7 +205,7 @@
   /* first screen = banner + search box + start of the offer banner (like 100acres).
      Banner image area is exactly 4:1 = the hero upload size (2400 × 600, checked in
      the admin), so uploads show whole. cover only trims older 3:1 banners. */
-  .hw-home-hero .hw-hero { height: calc(72px + 100vw / 4) !important; }
+  .hw-home-hero .hw-hero { height: calc(72px + 100vw / 3.1) !important; }
   .hw-home-hero .hw-hero .hw-slide img { object-fit: cover !important; object-position: center !important; }
   /* banner image starts below the 72px navbar so its artwork isn't covered */
   .hw-home-hero .hw-hero .hw-slides {

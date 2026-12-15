@@ -3,7 +3,7 @@ import { Navigate, useNavigate, useSearchParams, Link } from 'react-router-dom'
 import API from '../utils/api'
 import { setSession, isLoggedIn, clearSession, EMAIL_RE } from '../utils/auth'
 import { Icon, PasswordInput, Spinner, Alert } from './ui'
-import logo from '../images/logo-homwiser.png'
+import logo from '../images/mayadhar-logo1.png'
 import './admin.css'
 
 const SESSION_MESSAGES = {
@@ -48,12 +48,12 @@ export default function AdminLogin(){
   return (
     <div className="hwa hwa-login">
       <aside className="hwa-login-visual">
-        <img src={logo} alt="Homwisor" className="hwa-login-logo"/>
+        <img src={logo} alt="Mayadhar Estate" className="hwa-login-logo"/>
 
         <div className="hwa-login-copy">
           <span className="hwa-eyebrow">Admin Console</span>
           <h1>Manage every listing, lead &amp; <span>launch</span> in one place.</h1>
-          <p>Update properties, banners, offers and snaps — changes go live on Homwisor.com instantly.</p>
+          <p>Update properties, banners, offers and snaps — changes go live on Mayadhar Estate instantly.</p>
           <div className="hwa-login-points">
             <div><Icon.shield/> Secure JWT sessions</div>
             <div><Icon.clock/> Auto sign-out after 24h</div>
@@ -64,9 +64,9 @@ export default function AdminLogin(){
 
       <main className="hwa-login-panel">
         <div className="hwa-login-card">
-          <img src={logo} alt="Homwisor" className="hwa-login-mobile-logo"/>
+          <img src={logo} alt="Mayadhar Estate" className="hwa-login-mobile-logo"/>
           <h2>Welcome back</h2>
-          <p className="hwa-sub">Sign in to the Homwisor admin panel</p>
+          <p className="hwa-sub">Sign in to the Mayadhar Estate admin panel</p>
 
           {notice && !err && <Alert type={params.get('session')==='loggedout' ? 'success' : 'info'}>{notice}</Alert>}
           {err && <Alert>{err}</Alert>}

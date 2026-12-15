@@ -5,7 +5,9 @@ import DataList, { Drawer } from './DataList'
 import { Field, Input, PageHead, useEditor, DrawerFooter, need } from './ContentPages'
 import SeoFields from './SeoFields'
 import RichEditor from './RichEditor'
-import { CITIES, localitiesOf } from '../data/locations'
+import { CITIES as ALL_CITIES, localitiesOf } from '../data/locations'
+import { SEARCH_CITIES } from '../data/searchOptions'
+const CITIES = SEARCH_CITIES.map(c => ALL_CITIES.find(x => x.city === c)).filter(Boolean)
 import { slugify } from '../utils/slug'
 import { readFilters, applyFilters, resultsTitle, BUDGETS, STATUSES, TYPE_OPTIONS, CATEGORY_OPTIONS, BHK_OPTIONS } from '../utils/propertySearch'
 import { seoPageParams } from '../utils/seoPages'
@@ -198,8 +200,8 @@ export function SeoPagesPage({ items, run, properties = [] }) {
             note="What Google shows for this page."
             title={f.metaTitle} description={f.metaDescription}
             onTitle={set('metaTitle')} onDescription={set('metaDescription')}
-            defaultTitle={`${f.heading || live.auto} | Homwisor`}
-            defaultDescription={`Explore ${live.auto.charAt(0).toLowerCase() + live.auto.slice(1)} — latest prices, floor plans, photos and free site visits with Homwisor.`}
+            defaultTitle={`${f.heading || live.auto} | Mayadhar Estate`}
+            defaultDescription={`Explore ${live.auto.charAt(0).toLowerCase() + live.auto.slice(1)} — latest prices, floor plans, photos and free site visits with Mayadhar Estate.`}
             path={address ? `/${address}` : ''}
           />
 
