@@ -68,7 +68,7 @@ export default function App(){
         <Route path="/contact" element={<Contact />} />
         <Route path="/sell" element={<Sell />} />
         <Route path="/dubai" element={<ToSearch preset={{ category: 'dubai' }}/>}/>
-        {/* homwisor.com/<slug>: SEO page (Admin → SEO Pages) or blog article — fixed pages above always win */}
+        {/* your-domain.com/<slug>: SEO page (Admin → SEO Pages) or blog article — fixed pages above always win */}
         <Route path="/:slug" element={<TopLevelPage />} />
         <Route path="*" element={<Navigate to="/" replace/>}/>
       </Routes>

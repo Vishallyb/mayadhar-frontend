@@ -464,7 +464,7 @@ export default function Dashboard() {
               {active === 'branded' && <BrandedFeaturePage run={run} properties={props} />}
               {active === 'developers' && <DevelopersPage items={devs} run={run} properties={props} />}
               {active === 'enquiries' && <EnquiriesPage enqs={enqs} run={run} />}
-              {active === 'sell' && <EnquiriesPage enqs={enqs.filter(e => e.source === 'sell')} run={run} title="Sell Requests" sub="Owners who want to sell — sent from the website's Sell page. Each one is also emailed to leads@homwisor.com." />}
+              {active === 'sell' && <EnquiriesPage enqs={enqs.filter(e => e.source === 'sell')} run={run} title="Sell Requests" sub="Owners who want to sell — sent from the website's Sell page." />}
               {active === 'admins' && <AdminUsers me={me} onMeChange={updateMe} />}
             </>
           )}

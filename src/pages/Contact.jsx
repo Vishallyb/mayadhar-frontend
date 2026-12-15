@@ -26,7 +26,7 @@ export default function Contact() {
   const [status, setStatus] = useState("idle"); // idle | sending | sent
   const [error, setError] = useState("");
 
-  // Sent to the backend → saved in Admin → Enquiries and emailed to support@homwisor.com
+  // Sent to the backend → saved in Admin → Enquiries and emailed to support@your-domain.com
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (status === "sending") return;
@@ -128,8 +128,8 @@ export default function Contact() {
                 <div>
                   <span>Call Us</span>
 
-                  <a href="tel:9090101401">
-                    +91 90 90 101 401
+                  <a href="tel:8725060708">
+                    +91 87250 60708
                   </a>
                 </div>
               </div>
@@ -230,7 +230,7 @@ export default function Contact() {
             {/* WHATSAPP */}
 
             <a
-              href="https://wa.me/919090101401"
+              href="https://wa.me/918725060708"
               target="_blank"
               rel="noopener noreferrer"
               className="contact-whatsapp"
@@ -445,7 +445,7 @@ export default function Contact() {
           </div>
 
           <a
-            href="tel:8500900100"
+            href="tel:8725060708"
             className="bottom-call-btn"
           >
             Call Us Today

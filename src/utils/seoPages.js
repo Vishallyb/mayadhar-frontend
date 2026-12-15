@@ -1,6 +1,6 @@
 import API from './api'
 
-// SEO landing pages (Admin → SEO Pages): homwisor.com/<slug> = search page with saved filters
+// SEO landing pages (Admin → SEO Pages): your-domain.com/<slug> = search page with saved filters
 // + its own meta title / description / heading / intro.
 
 export const SEO_FILTER_KEYS = ['q', 'city', 'locality', 'type', 'budget', 'bhk', 'status', 'category']

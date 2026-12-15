@@ -157,7 +157,7 @@ export default function AdminUsers({ me, onMeChange }) {
                   <div className="hwa-field">
                     <label>Email (used to sign in)</label>
                     <div className="hwa-input-wrap"><Icon.mail />
-                      <input className={`hwa-input${emailBad ? ' invalid' : ''}`} type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="name@homwisor.com" autoComplete="off" autoCapitalize="none" spellCheck={false} />
+                      <input className={`hwa-input${emailBad ? ' invalid' : ''}`} type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="name@example.com" autoComplete="off" autoCapitalize="none" spellCheck={false} />
                     </div>
                     {emailBad && <span className="hwa-hint bad">Enter a valid email address</span>}
                   </div>

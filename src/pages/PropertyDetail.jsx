@@ -111,13 +111,13 @@ export default function PropertyDetail() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
-            <a href="https://wa.me/919811750130" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 7, background: 'rgba(255,255,255,.12)', border: '1px solid rgba(255,255,255,.25)', padding: '8px 14px', borderRadius: 24, fontWeight: 700, fontSize: 12, color: '#fff', whiteSpace: 'nowrap' }} className="hide-mobile">
+            <a href="https://wa.me/918725060708" target="_blank" rel="noreferrer" style={{ display: 'flex', alignItems: 'center', gap: 7, background: 'rgba(255,255,255,.12)', border: '1px solid rgba(255,255,255,.25)', padding: '8px 14px', borderRadius: 24, fontWeight: 700, fontSize: 12, color: '#fff', whiteSpace: 'nowrap' }} className="hide-mobile">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M19.1 4.9C16.9 2.7 13.9 1.5 10.8 1.5 4.9 1.5 .2 6.2 .2 12c0 1.9.5 3.7 1.4 5.3L0 24l6.9-1.8c1.5.8 3.2 1.2 4.9 1.2 5.9 0 10.6-4.7 10.6-10.6 0-2.8-1.1-5.5-3.3-7.9zm-8.3 15.6c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-4.1 1.1 1.1-4-.2-.3c-.9-1.4-1.4-3-1.4-4.7 0-4.8 3.9-8.7 8.7-8.7 2.3 0 4.5.9 6.1 2.5 1.6 1.6 2.5 3.8 2.5 6.1 0 4.8-3.9 8.7-8.7 8.7z" /></svg>
               WHATSAPP
             </a>
-            <a href="tel:9811750130" style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#fff', fontWeight: 800, fontSize: 15, whiteSpace: 'nowrap' }}>
+            <a href="tel:8725060708" style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#fff', fontWeight: 800, fontSize: 15, whiteSpace: 'nowrap' }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8" className="hide-mobile"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5 12.91 19.79 19.79 0 0 1 2.07 4.18 2 2 0 0 1 4.05 2h3a2 2 0 0 1 2 1.72c.12 1.05.4 2.07.82 3.03a2 2 0 0 1-.57 2.1l-1.4 1.4a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.57c.96.42 1.98.7 3.03.82A2 2 0 0 1 22 16.92z" /></svg>
-              9811750130
+              8725060708
             </a>
           </div>
         </div>
@@ -1121,7 +1121,7 @@ export default function PropertyDetail() {
     {/* SPEAK WITH EXPERT */}
 
     <a
-      href="tel:+919811750130"
+      href="tel:+918725060708"
       className="expert-price-contact"
       style={{
         textDecoration: "none",
@@ -1188,7 +1188,7 @@ export default function PropertyDetail() {
             marginTop: 2,
           }}
         >
-          +91 9811750130
+          +91 87250 60708
         </div>
 
       </div>
@@ -4525,7 +4525,7 @@ export default function PropertyDetail() {
             marginTop: 1,
           }}
         >
-          +91 9811750740
+          +91 87250 60708
         </div>
 
         <div
@@ -6459,84 +6459,13 @@ export default function PropertyDetail() {
         }}
       >
 
-        {/* Facebook */}
+        <a href="#" aria-label="Facebook" className="social-icon">f</a>
+        <a href="#" aria-label="Instagram" className="social-icon">ig</a>
 
-        <a
-          href="https://www.facebook.com/p/Homwisor-Consultant-Pvt-Ltd-100063724465215/"
-          aria-label="Facebook"
-          className="social-icon"
-        >
-          f
-        </a>
-
-
-        {/* Instagram */}
-
-        <a
-          href="https://www.instagram.com/homwisor/"
-          aria-label="Instagram"
-          className="social-icon"
-        >
-          <svg
-            width="11"
-            height="11"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <rect
-              x="3"
-              y="3"
-              width="18"
-              height="18"
-              rx="5"
-            />
-
-            <circle
-              cx="12"
-              cy="12"
-              r="4"
-            />
-
-            <circle
-              cx="17.5"
-              cy="6.5"
-              r="1"
-              fill="currentColor"
-              stroke="none"
-            />
-          </svg>
-        </a>
-
-
-        {/* LinkedIn */}
-
-        <a
-          href="https://www.linkedin.com/checkpoint/challenge/AgGnqOFm7uEMXwAAAaDiLdR1eKRji-_VqyEWvji7ntzt5HEv1pp-rFc6fD1Adq5RajztgTQHf0Edw_f4yhIZExU-nwz7tg?ut=1ckL1ZscIkmss1"
-          aria-label="LinkedIn"
-          className="social-icon"
-        >
-          in
-        </a>
 
 
         {/* YouTube */}
 
-        <a
-          href="https://www.youtube.com/@HomwisorConsultants"
-          aria-label="YouTube"
-          className="social-icon"
-        >
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 24 24"
-            fill="currentColor"
-          >
-            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z" />
-          </svg>
-        </a>
 
       </div>
 
@@ -7135,7 +7064,7 @@ export default function PropertyDetail() {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
               ENQUIRE NOW
             </button>
-            <a href="https://wa.me/919811750130" target="_blank" rel="noreferrer" style={{ width: 44, height: 44, borderRadius: '50%', background: '#25D366', display: 'grid', placeItems: 'center', boxShadow: '0 4px 14px rgba(37,211,102,.35)' }}>
+            <a href="https://wa.me/918725060708" target="_blank" rel="noreferrer" style={{ width: 44, height: 44, borderRadius: '50%', background: '#25D366', display: 'grid', placeItems: 'center', boxShadow: '0 4px 14px rgba(37,211,102,.35)' }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M19.1 4.9C16.9 2.7 13.9 1.5 10.8 1.5 4.9 1.5 .2 6.2 .2 12c0 1.9.5 3.7 1.4 5.3L0 24l6.9-1.8c1.5.8 3.2 1.2 4.9 1.2 5.9 0 10.6-4.7 10.6-10.6 0-2.8-1.1-5.5-3.3-7.9zm-8.3 15.6c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-4.1 1.1 1.1-4-.2-.3c-.9-1.4-1.4-3-1.4-4.7 0-4.8 3.9-8.7 8.7-8.7 2.3 0 4.5.9 6.1 2.5 1.6 1.6 2.5 3.8 2.5 6.1 0 4.8-3.9 8.7-8.7 8.7z" /></svg>
             </a>
           </div>

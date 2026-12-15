@@ -4,7 +4,7 @@ import Search from './Search'
 import BlogDetail from './BlogDetail'
 import { getSeoPage } from '../utils/seoPages'
 
-// homwisor.com/<slug> — an SEO page (Admin → SEO Pages) if one uses this address,
+// your-domain.com/<slug> — an SEO page (Admin → SEO Pages) if one uses this address,
 // otherwise a blog article. The backend keeps the two sets of addresses apart.
 export default function TopLevelPage() {
   const { slug } = useParams()

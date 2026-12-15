@@ -3,17 +3,14 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import API from "../utils/api";
 import TestimonialCards, { FALLBACK_TESTIMONIALS } from "../components/TestimonialCards";
-import leader1 from "../images/test1.png";
-import leader2 from "../images/test2.png";
-import leader3 from "../images/test3.png";
-import leader4 from "../images/test4.png";
+import leaderPlaceholder from "../images/team-placeholder.svg";
 
 const GOLD = "#D4AF37";
 const GOLD_DARK = "#9A7418";
 const BLACK = "#090909";
 const CREAM = "#F7F5EF";
 
-const leaderImages = [leader1, leader2, leader3, leader4];
+const leaderImages = [leaderPlaceholder, leaderPlaceholder, leaderPlaceholder, leaderPlaceholder];
 
 const values = [
   ["01", "Integrity", "We build relationships through honest guidance and responsible advice."],
@@ -25,26 +22,10 @@ const values = [
 ];
 
 const leaders = [
-  {
-    name: "Mr. Brejendra Singh",
-    role: "Founder & CEO",
-    text: "A real estate veteran with 15+ years of expertise, known for deep market knowledge and investment insights.",
-  },
-  {
-    name: "Mr. Birendra Patel",
-    role: "Founder & CMO",
-    text: "Brings over 13 years of distinguished real estate experience with a strong focus on market intelligence.",
-  },
-  {
-    name: "Mr. Lokendra Singh",
-    role: "Manager",
-    text: "Brings deep knowledge of Gurgaon micro-markets with a strong market understanding and client-focused approach.",
-  },
-  {
-    name: "Mr. Mukul Yadav",
-    role: "Manager",
-    text: "A dedicated real estate consultant focused on helping clients find the right investment opportunities.",
-  },
+  { name: "Team Member 1", role: "Founder & CEO", text: "Short introduction of the team member goes here." },
+  { name: "Team Member 2", role: "Founder & CMO", text: "Short introduction of the team member goes here." },
+  { name: "Team Member 3", role: "Manager", text: "Short introduction of the team member goes here." },
+  { name: "Team Member 4", role: "Manager", text: "Short introduction of the team member goes here." },
 ];
 
 const blogs = [

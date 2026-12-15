@@ -1,5 +1,5 @@
 // Allowed image shape + minimum size for each place an image is used.
-// ratio = width / height. Keep in sync with homwisor-backend/utils/imageRules.js (server re-checks)
+// ratio = width / height. Keep in sync with mayadhar-backend/utils/imageRules.js (server re-checks)
 //
 // Photos on the website use object-fit: fill (never cropped), and every frame
 // a photo is shown in has the same shape as its rule below (see src/imageFrames.css

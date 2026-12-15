@@ -3,9 +3,6 @@ import react from '@vitejs/plugin-react'
 
 // Local backend for /api (and uploaded images). Override with VITE_PROXY_TARGET if needed.
 const API_TARGET = process.env.VITE_PROXY_TARGET || 'http://localhost:5050'
-if (API_TARGET.toLowerCase().includes('homwisor')) {
-  throw new Error('VITE_PROXY_TARGET must not point to HomWisor')
-}
 
 export default defineConfig({
   plugins: [react()],

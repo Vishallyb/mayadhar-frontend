@@ -1,5 +1,5 @@
 /* =====================================================================
-   Homwisor brand colours for the public website
+   Mayadhar Estate brand colours for the public website
    White backgrounds stay as they are — this only unifies headings,
    accents and buttons to the admin palette: near-black + gold gradients.
    Loaded after the component styles (see main.jsx).
@@ -63,7 +63,7 @@
   color: var(--hb-muted) !important;
 }
 
-/* small eyebrow labels (HOMWISOR — SCO PROJECTS …) */
+/* small eyebrow labels (MAYADHAR ESTATE — SCO PROJECTS …) */
 .hw-trending-eyebrow,
 .hw-subsection-eyebrow,
 .hw-budget-eyebrow,

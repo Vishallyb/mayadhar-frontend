@@ -83,7 +83,7 @@ export default function AdminLogin(){
                   className="hwa-input"
                   value={form.email}
                   onChange={e=>setForm({...form, email:e.target.value})}
-                  placeholder="you@homwisor.com"
+                  placeholder="you@example.com"
                   autoComplete="username"
                   autoCapitalize="none"
                   spellCheck={false}

@@ -1,6 +1,7 @@
 import React from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { CONTACT_EMAIL, OFFICE_ADDRESS } from "../data/contactInfo";
 
 const GOLD = "#D4AF37";
 const GOLD_DARK = "#9A7418";
@@ -212,19 +213,21 @@ export default function PrivacyPolicy() {
               </p>
 
               <div className="privacy-contact-grid">
-                <a href="mailto:info@homwisor.com">
+                {CONTACT_EMAIL && (
+                <a href={`mailto:${CONTACT_EMAIL}`}>
                   <small>EMAIL</small>
-                  info@homwisor.com
+                  {CONTACT_EMAIL}
                 </a>
+                )}
 
-                <a href="tel:8500900100">
+                <a href="tel:8725060708">
                   <small>PHONE</small>
-                  +91 8500 900 100
+                  +91 87250 60708
                 </a>
 
                 <div>
                   <small>OFFICE</small>
-                  Gurugram, Haryana, India
+                  {OFFICE_ADDRESS}
                 </div>
               </div>
             </section>

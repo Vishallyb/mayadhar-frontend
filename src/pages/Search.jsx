@@ -59,7 +59,7 @@ function SeoFaqs({ faqs, title }) {
   );
 }
 
-// seoPage (Admin → SEO Pages) = landing page at homwisor.com/<slug>: its saved filters,
+// seoPage (Admin → SEO Pages) = landing page at your-domain.com/<slug>: its saved filters,
 // meta, heading and intro. Changing a filter there moves on to the normal /search?… page.
 export default function Search({ seoPage = null }) {
   const [urlParams, setUrlParams] = useSearchParams();
@@ -591,10 +591,10 @@ export default function Search({ seoPage = null }) {
               </div>
 
               <a
-                href="tel:9090101401"
+                href="tel:8725060708"
                 className="expert-call"
               >
-                Call +91 90 90 101 401
+                Call +91 87250 60708
               </a>
 
             </div>

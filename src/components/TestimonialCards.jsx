@@ -57,7 +57,7 @@ export default function TestimonialCards({ items, limit = 4 }) {
               {rating < 5 && <span style={{ color: "#E5E7EB" }}>{"★".repeat(5 - rating)}</span>}
             </div>
 
-            <div className="hw-testimonial-review">"{String(t.text || "").replace(/HomWisor/g, "Mayadhar Estate")}"</div>
+            <div className="hw-testimonial-review">"{String(t.text || "")}"</div>
 
             <div className="hw-testimonial-user">
               <Avatar t={t} />

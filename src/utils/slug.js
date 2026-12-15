@@ -23,5 +23,5 @@ export const currentPropertyLink = (link, properties = []) => {
   return p?.slug ? `/property/${p.slug}${m[2]}` : link
 }
 
-// Blog articles live at the top level: homwisor.com/<slug>
+// Blog articles live at the top level: your-domain.com/<slug>
 export const blogUrl = (b) => `/${encodeURIComponent(typeof b === 'string' ? b : b?.slug || '')}`

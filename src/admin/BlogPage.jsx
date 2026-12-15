@@ -125,7 +125,7 @@ export function BlogPage({ blogs, run }) {
             <Field label="Title *" full><Input value={f.title} onChange={setTitle} placeholder="e.g. Sector 49 Gurgaon: Prices & Metro Expansion" /></Field>
             <Field label="Web address (slug)" full hint={ed.editing?.slug && slugify(f.slug) !== ed.editing.slug ? `Old link /${ed.editing.slug} will redirect to the new one` : 'Lowercase words joined by hyphens — made from the title, or type your own'}>
               <div className="hwp-slug">
-                <span>homwisor.com/</span>
+                <span>{window.location.host}/</span>
                 <Input value={f.slug} onChange={v => { setSlugTouched(true); set('slug')(slugTyping(v)) }} onBlur={() => set('slug')(slugify(f.slug || f.title))} placeholder={slugify(f.title) || 'made-from-the-title'} />
                 {f.title && slugify(f.title) !== f.slug && <button type="button" className="hwd-btn" style={{ marginLeft: 8, height: 38, padding: '0 12px' }} onClick={() => { setSlugTouched(false); set('slug')(slugify(f.title)) }}>Use title</button>}
               </div>

@@ -1,6 +1,7 @@
 import React from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { CONTACT_EMAIL, OFFICE_ADDRESS } from "../data/contactInfo";
 
 const GOLD = "#D4AF37";
 const GOLD_DARK = "#9A7418";
@@ -80,7 +81,7 @@ export default function TermsAndConditions() {
             <section id="about">
               <h3>1. About Mayadhar Estate</h3>
               <p>
-                Mayadhar Estate is a Gurugram-based real estate platform and agency
+                Mayadhar Estate is a Chandigarh-based real estate platform and agency
                 that helps property buyers, sellers, tenants and landlords
                 connect and transact with greater confidence. Our services
                 include property search and listings, buyer and seller
@@ -300,21 +301,21 @@ export default function TermsAndConditions() {
               </p>
 
               <div className="terms-contact-grid">
-                <a href="mailto:homwisor@gmail.com">
+                {CONTACT_EMAIL && (
+                <a href={`mailto:${CONTACT_EMAIL}`}>
                   <small>EMAIL</small>
-                  homwisor@gmail.com
+                  {CONTACT_EMAIL}
                 </a>
+                )}
 
-                <a href="tel:9090101401">
+                <a href="tel:8725060708">
                   <small>PHONE</small>
-                  +91 90 90 101 401
+                  +91 87250 60708
                 </a>
 
                 <div>
                   <small>REGISTERED OFFICE</small>
-                  Unit No. 704, 7th Floor, ILD Trade Centre,
-                  Sohna Road, Village Tikri, Sector-47,
-                  Gurugram, Haryana – 122018
+                  {OFFICE_ADDRESS}
                 </div>
               </div>
             </section>

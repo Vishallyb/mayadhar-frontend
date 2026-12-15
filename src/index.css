@@ -31,3 +31,6 @@ button { font-family: inherit; }
 /* Property card hover */
 .card-hover { transition: all .3s ease; }
 .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.12); }
+
+/* Logo artwork sits on black: blend it so the black vanishes on any dark header, footer or admin panel */
+img[alt="Mayadhar Estate"] { mix-blend-mode: screen; }

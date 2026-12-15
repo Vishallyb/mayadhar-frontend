@@ -21,7 +21,7 @@ export const HOME_HEADINGS = [
 
 // saved sections → { key: { eyebrow, heading, highlight, description } } with built-in text for empty fields
 // brand is always written "Mayadhar Estate" on the site, whatever was typed in the admin
-const brand = (t) => (typeof t === "string" ? t.replace(/(homwisor|mayadhar estate)/gi, (m) => (m === m.toUpperCase() ? "MAYADHAR ESTATE" : "Mayadhar Estate")) : t)
+const brand = (t) => (typeof t === "string" ? t.replace(/(mayadhar estate)/gi, (m) => (m === m.toUpperCase() ? "MAYADHAR ESTATE" : "Mayadhar Estate")) : t)
 
 export function mergeHeadings(saved = []) {
   const byKey = Object.fromEntries((Array.isArray(saved) ? saved : []).map((s) => [s.key, {

@@ -151,7 +151,7 @@ export function DevelopersPage({ items, run, properties = [] }) {
             <Field label="Developer name *" full><Input value={f.name} onChange={setName} placeholder="e.g. DLF Homes" /></Field>
             <Field label="Web address (slug)" full>
               <div className="hwp-slug">
-                <span>homwisor.com/developer/</span>
+                <span>{window.location.host}/developer/</span>
                 <Input value={f.slug} onChange={v => { setSlugTouched(true); set('slug')(slugTyping(v)) }} onBlur={() => set('slug')(slugify(f.slug || f.name))} placeholder={slugify(f.name) || 'dlf-homes'} />
               </div>
             </Field>

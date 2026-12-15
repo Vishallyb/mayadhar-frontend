@@ -35,7 +35,7 @@ export default function SeoFields({ title, description, onTitle, onDescription, 
       </div>
       <div className="hwseo-serp" aria-label="Google preview">
         <small>Google preview</small>
-        <span className="hwseo-url">homwisor.com{path ? ` › ${path.replace(/^\//, '').split('/').join(' › ')}` : ''}</span>
+        <span className="hwseo-url">{window.location.host}{path ? ` › ${path.replace(/^\//, '').split('/').join(' › ')}` : ''}</span>
         <span className="hwseo-title">{clip(shownTitle || 'Meta title', 60)}</span>
         <span className="hwseo-desc">{clip(shownDesc || 'Meta description', 160)}</span>
       </div>

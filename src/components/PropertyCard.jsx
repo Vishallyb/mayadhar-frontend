@@ -37,7 +37,7 @@ export default function PropertyCard({ p, featured=false }){
         </div>
 
         <div style={{display:'flex', gap:8, marginTop:12}}>
-          <a href={`https://wa.me/918500900100?text=Hi, I am interested in ${encodeURIComponent(p.title)}`} target="_blank" rel="noreferrer" style={{flex:1, height:34, display:'grid', placeItems:'center', background:'#25D366', color:'#fff', borderRadius:8, fontWeight:700, fontSize:12, gap:6}}>
+          <a href={`https://wa.me/918725060708?text=Hi, I am interested in ${encodeURIComponent(p.title)}`} target="_blank" rel="noreferrer" style={{flex:1, height:34, display:'grid', placeItems:'center', background:'#25D366', color:'#fff', borderRadius:8, fontWeight:700, fontSize:12, gap:6}}>
             <span style={{display:'flex', alignItems:'center', gap:6}}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M19.1 4.9C16.9 2.7 13.9 1.5 10.8 1.5 4.9 1.5 .2 6.2 .2 12c0 1.9.5 3.7 1.4 5.3L0 24l6.9-1.8c1.5.8 3.2 1.2 4.9 1.2 5.9 0 10.6-4.7 10.6-10.6 0-2.8-1.1-5.5-3.3-7.9zm-8.3 15.6c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-4.1 1.1 1.1-4-.2-.3c-.9-1.4-1.4-3-1.4-4.7 0-4.8 3.9-8.7 8.7-8.7 2.3 0 4.5.9 6.1 2.5 1.6 1.6 2.5 3.8 2.5 6.1 0 4.8-3.9 8.7-8.7 8.7z"/></svg>
               WhatsApp

@@ -11,9 +11,9 @@ import { belongsTo, propertiesOf, developerUrl } from "../data/developers";
 import LeadPopup from "../components/LeadPopup";
 
 // Contact numbers used across the site
-const PHONE = "9090101401";
-const PHONE_DISPLAY = "+91 90 90 101 401";
-const WHATSAPP = "919090101401";
+const PHONE = "8725060708";
+const PHONE_DISPLAY = "+91 87250 60708";
+const WHATSAPP = "918725060708";
 
 /* ---------------------------------------------------------------
    Small helpers

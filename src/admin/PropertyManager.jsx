@@ -242,7 +242,7 @@ function PropertyForm({ initial, editingId, counts, onSaved, onCancel, typeOptio
             </Field>
             <Field label="Web address (slug)" full hint={editingId && initial.slug && slugify(f.slug) !== initial.slug ? `Old link /property/${initial.slug} will redirect to the new one` : 'Lowercase words joined by hyphens — made from the name, or type your own'}>
               <div className="hwp-slug">
-                <span>homwisor.com/property/</span>
+                <span>{window.location.host}/property/</span>
                 <input className="hwa-input no-icon" value={f.slug} onChange={e => { setSlugTouched(true); set('slug', slugTyping(e.target.value)) }} onBlur={() => set('slug', slugify(f.slug || f.title))} placeholder={slugify(f.title) || 'm3m-brabus-residences'} />
                 {f.title && slugify(f.title) !== f.slug && <button type="button" className="hwa-mini" onClick={() => { setSlugTouched(false); set('slug', slugify(f.title)) }}>Use name</button>}
               </div>

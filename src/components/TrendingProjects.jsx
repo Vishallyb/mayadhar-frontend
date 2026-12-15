@@ -373,7 +373,7 @@ export default function TrendingProjects({
      WHATSAPP
   ===================================================== */
 
-  const whatsappNumber = "919090101401";
+  const whatsappNumber = "918725060708";
 
 
   const getWhatsAppUrl = (property) => {

@@ -14,7 +14,7 @@ import { seoPageParams } from '../utils/seoPages'
 import './seo-pages-admin.css'
 
 // ---------------------------------------------------------------
-// SEO Pages: homwisor.com/<address> = search results for saved filters,
+// SEO Pages: your-domain.com/<address> = search results for saved filters,
 // with the admin's own meta title, meta description, heading and intro text.
 // ---------------------------------------------------------------
 const emptyPage = {
@@ -88,7 +88,7 @@ export function SeoPagesPage({ items, run, properties = [] }) {
 
   return (
     <>
-      <PageHead title="SEO Pages" count={items.length} sub="Landing pages like homwisor.com/projects-on-southern-peripheral-road — search results for the filters you choose, with your own meta title, description, heading and intro. Visitors using the same filters on the search page are sent here too.">
+      <PageHead title="SEO Pages" count={items.length} sub="Landing pages like yoursite.com/projects-on-southern-peripheral-road — search results for the filters you choose, with your own meta title, description, heading and intro. Visitors using the same filters on the search page are sent here too.">
         <button className="hwd-btn gold" onClick={() => ed.openNew()}><Icon.plus /> Add SEO page</button>
       </PageHead>
 
@@ -98,7 +98,7 @@ export function SeoPagesPage({ items, run, properties = [] }) {
         main={{
           thumb: pg => matchesOf(pg)[0]?.image, // first property on the page
           title: pg => pg.heading || resultsTitle(filtersOf(pg)),
-          sub: pg => `homwisor.com/${pg.slug}`,
+          sub: pg => `${window.location.host}/${pg.slug}`,
         }}
         badges={pg => [
           pg.active === false ? { text: 'Off', tone: 'grey' } : { text: 'Live', tone: 'green' },
@@ -126,7 +126,7 @@ export function SeoPagesPage({ items, run, properties = [] }) {
           <div className="hwd-form-grid">
             <Field label="Page address *" full hint="Lowercase words joined with dashes. Changing it later breaks links people already saved.">
               <div className="hwsp-url">
-                <span>homwisor.com/</span>
+                <span>{window.location.host}/</span>
                 <input className="hwa-input no-icon" value={f.slug} onChange={e => set('slug')(e.target.value)} onBlur={e => set('slug')(slugify(e.target.value))} placeholder={slugify(f.heading) || 'projects-on-southern-peripheral-road'} />
               </div>
             </Field>
