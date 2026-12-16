@@ -43,108 +43,6 @@ export default function TrendingProjects({
   headings = DEFAULT_HEADINGS, // Admin → Homepage Headings
 }) {
 
-  /* =====================================================
-     FALLBACK TRENDING PROPERTIES
-  ===================================================== */
-
-  const fallbackProperties = [
-    {
-      id: 1,
-      title: "M3M Brabus Residences",
-      image:
-        "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85",
-      priceRange: "₹20 - 28 Cr",
-      location: "Sector 58, Golf Course Extension Road",
-      bhk: "4 & 5 BHK",
-      area: "4,000+ Sq.Ft.",
-      propertyType: "Apartment",
-      rera: true,
-    },
-    {
-      id: 2,
-      title: "DLF Privana North",
-      image:
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85",
-      priceRange: "₹18.50 Cr",
-      location: "Sector 76, Golf Course Extension Road",
-      bhk: "3 & 4 BHK",
-      area: "2,500+ Sq.Ft.",
-      propertyType: "Apartment",
-      rera: true,
-    },
-    {
-      id: 3,
-      title: "M3M Crown",
-      image:
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85",
-      priceRange: "₹28 - 65 Cr",
-      location: "Sector 111, Dwarka Expressway",
-      bhk: "3, 4 & 5 BHK",
-      area: "3,000+ Sq.Ft.",
-      propertyType: "Apartment",
-      rera: true,
-    },
-    {
-      id: 4,
-      title: "Emaar Palm Grove",
-      image:
-        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=900&q=85",
-      priceRange: "₹25.00 Cr",
-      location: "Sector 102, Dwarka Expressway",
-      bhk: "4 & 5 BHK",
-      area: "5,000+ Sq.Ft.",
-      propertyType: "Villa",
-      rera: true,
-    },
-    {
-      id: 5,
-      title: "M3M Crown Luxury",
-      image:
-        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85",
-      priceRange: "₹30 - 70 Cr",
-      location: "Sector 111, Gurugram",
-      bhk: "4 & 5 BHK",
-      area: "4,500+ Sq.Ft.",
-      propertyType: "Apartment",
-      rera: true,
-    },
-    {
-      id: 6,
-      title: "DLF The Arbour",
-      image:
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85",
-      priceRange: "₹17.50 Cr",
-      location: "Sector 63, Gurugram",
-      bhk: "4 BHK",
-      area: "3,500+ Sq.Ft.",
-      propertyType: "Apartment",
-      rera: true,
-    },
-    {
-      id: 7,
-      title: "M3M Golf Estate",
-      image:
-        "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=900&q=85",
-      priceRange: "₹19 - 45 Cr",
-      location: "Sector 65, Gurugram",
-      bhk: "3 & 4 BHK",
-      area: "3,000+ Sq.Ft.",
-      propertyType: "Apartment",
-      rera: true,
-    },
-    {
-      id: 8,
-      title: "Emaar Digi Homes",
-      image:
-        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=85",
-      priceRange: "₹15.00 Cr",
-      location: "Sector 62, Gurugram",
-      bhk: "3 & 4 BHK",
-      area: "2,800+ Sq.Ft.",
-      propertyType: "Apartment",
-      rera: true,
-    },
-  ];
 
 
   /* =====================================================
@@ -170,48 +68,14 @@ export default function TrendingProjects({
      USE EXISTING API DATA ONLY
   ===================================================== */
 
-  const luxuryProjects = Array.isArray(properties)
-    ? properties.filter((p) =>
-        ["₹19", "₹28", "₹16", "₹5.2"].some((v) =>
-          String(p?.priceRange || "").includes(v)
-        ) ||
-        String(p?.category || "").toLowerCase() === "trending"
-      )
-    : [];
-
-  /* Keep the same API-data selection/order already used in Home */
-  const displayLuxuryProjects = [
-    properties.find((p) =>
-      String(p?.title || "").toLowerCase().includes("oberoi three sixty")
-    ) ||
-      properties.find((p) =>
-        String(p?.title || "").toLowerCase().includes("bptp")
-      ) ||
-      luxuryProjects[0],
-
-    properties.find((p) =>
-      String(p?.title || "").toLowerCase().includes("experion one 42")
-    ) || luxuryProjects[1],
-
-    properties.find((p) =>
-      String(p?.title || "").toLowerCase().includes("max estate 59")
-    ) || luxuryProjects[2],
-
-    properties.find((p) =>
-      String(p?.title || "").toLowerCase().includes("bptp downtown")
-    ) || luxuryProjects[3],
-  ]
-    .filter(Boolean)
-    .slice(0, 4);
-
   /* =====================================================
      BRANDED FEATURE BANNER DATA
      Uses the same existing API property data.
   ===================================================== */
 
   // one row of 4 cards per section
-  const brandedList = (Array.isArray(branded) ? branded : displayLuxuryProjects).slice(0, 4);
-  const luxuryList = (Array.isArray(luxury) ? luxury : displayLuxuryProjects).slice(0, 4);
+  const brandedList = (Array.isArray(branded) ? branded : []).slice(0, 4);
+  const luxuryList = (Array.isArray(luxury) ? luxury : []).slice(0, 4);
 
   // "Where Branded Residences Meet…" banner — Admin → Branded Banner, else built-in content
   const bf = brandedFeatureContent(brandedFeature, brandedList[0], propertyUrl);
@@ -298,52 +162,17 @@ export default function TrendingProjects({
 
 
   /* =====================================================
-     LOCATION FALLBACK
+     STOCK IMAGES
   ===================================================== */
 
-  const fallbackLocations = [
-    {
-      id: 1,
-      name: "Golf Course Road",
-      count: "245+ Properties",
-      image:
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85",
-    },
-    {
-      id: 2,
-      name: "Golf Course Extension",
-      count: "320+ Properties",
-      image:
-        "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=85",
-    },
-    {
-      id: 3,
-      name: "Dwarka Expressway",
-      count: "410+ Properties",
-      image:
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=85",
-    },
-    {
-      id: 4,
-      name: "MG Road",
-      count: "180+ Properties",
-      image:
-        "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=700&q=85",
-    },
-    {
-      id: 5,
-      name: "Sohna Road",
-      count: "275+ Properties",
-      image:
-        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=85",
-    },
-    {
-      id: 6,
-      name: "New Gurgaon",
-      count: "360+ Properties",
-      image:
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85",
-    },
+  // stock photos for cards that have no image of their own
+  const STOCK_IMAGES = [
+    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=85",
+    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=85",
   ];
 
   // one card per city in the navbar's Location menu; image from Admin → Locations when a card has that
@@ -355,7 +184,7 @@ export default function TrendingProjects({
       id: city,
       name: city,
       count: n ? `${n} Project${n === 1 ? "" : "s"}` : "Explore Projects",
-      image: saved?.image || fallbackLocations[i % fallbackLocations.length].image,
+      image: saved?.image || STOCK_IMAGES[i % STOCK_IMAGES.length],
     };
   });
 
@@ -400,7 +229,7 @@ export default function TrendingProjects({
     label: b.label,
     sub: BUDGET_SUBS[i],
     link: `/search?budget=${encodeURIComponent(b.value)}`,
-    img: fallbackLocations[i]?.image || fallbackProperties[i]?.image,
+    img: STOCK_IMAGES[i % STOCK_IMAGES.length],
     icon: BUDGET_ICONS[i],
   }));
 
@@ -1303,7 +1132,7 @@ export default function TrendingProjects({
 
       </>
     ),
-    festival: (
+    festival: Array.isArray(offers) && offers.length > 0 && (
       <>
             {/* =================================================
                 FESTIVAL OFFERS
@@ -1427,10 +1256,7 @@ export default function TrendingProjects({
 
                 <div className="hw-festival-grid">
 
-                  {(Array.isArray(offers) && offers.length
-                    ? offers
-                    : fallbackProperties
-                  )
+                  {(Array.isArray(offers) ? offers : [])
                     .slice(0, 6)
                     .map((offer, index) => (
 
@@ -1451,7 +1277,7 @@ export default function TrendingProjects({
                             src={
                               offer.image ||
                               offer.thumbnail ||
-                              fallbackProperties[index % fallbackProperties.length].image
+                              STOCK_IMAGES[index % STOCK_IMAGES.length]
                             }
                             alt={
                               offer.title ||
@@ -1587,7 +1413,7 @@ export default function TrendingProjects({
                         src={
                           property.image ||
                           property.thumbnail ||
-                          fallbackProperties[index % fallbackProperties.length].image
+                          STOCK_IMAGES[index % STOCK_IMAGES.length]
                         }
                         alt={property.title || "Luxury Project"}
                         loading="lazy"
@@ -1791,7 +1617,7 @@ export default function TrendingProjects({
                         src={
                           property.image ||
                           property.thumbnail ||
-                          fallbackProperties[index % fallbackProperties.length].image
+                          STOCK_IMAGES[index % STOCK_IMAGES.length]
                         }
                         alt={property.title || "Luxury Project"}
                         loading="lazy"

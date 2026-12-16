@@ -5,7 +5,7 @@ import { ImageUpload } from './ImageUpload'
 import DataList, { Drawer } from './DataList'
 import { CITIES } from '../data/locations'
 import { BUDGETS } from '../utils/propertySearch'
-import { propertyUrl } from '../utils/slug'
+import { propertyUrl, currentPropertyLink } from '../utils/slug'
 
 export const need = (value, what) => { if (!value) throw new Error(`Please ${what}`) }
 const byText = (k) => (a, b) => String(a[k] || '').localeCompare(String(b[k] || ''))
@@ -154,7 +154,7 @@ export function SnapsPage({ snaps, run }) {
             <h4>Info cards</h4>
             <div className="hwd-form-grid">
               <Field label="Phone"><Input value={f.phone} onChange={set('phone')} /></Field>
-              <Field label="Micro-market"><Input value={f.microMarket} onChange={set('microMarket')} placeholder="Golf Course Ext." /></Field>
+              <Field label="Micro-market"><Input value={f.microMarket} onChange={set('microMarket')} placeholder="Airport Road" /></Field>
               <Field label="Monthly rental"><Input value={f.monthlyRental} onChange={set('monthlyRental')} /></Field>
               <Field label="ROI"><Input value={f.roi} onChange={set('roi')} /></Field>
               <Field label="Active buyers"><input className="hwa-input no-icon" type="number" min="0" value={f.activeBuyers} onChange={e => set('activeBuyers')(parseInt(e.target.value) || 0)} /></Field>
@@ -316,7 +316,7 @@ export function BannersPage({ banners, run, properties = [] }) {
             </Field>
           )}
           <Field label="Title *" hint="Used as the image description (and for your reference)"><Input value={f.title} onChange={set('title')} placeholder="e.g. Godrej Verano — Sector 63A" /></Field>
-          {tab === 'hero' && <Field label="Developer"><Input value={f.developer} onChange={set('developer')} placeholder="e.g. GODREJ PROPERTIES" /></Field>}
+          {tab === 'hero' && <Field label="Developer"><Input value={f.developer} onChange={set('developer')} placeholder="e.g. YOUR BUILDER PROPERTIES" /></Field>}
           <Field label="Opens when clicked" hint="Pick a property, listing, location or budget — or any other page / website">
             <LinkPicker key={ed.editing?.id || 'new'} value={f.link} onChange={set('link')} properties={properties} />
           </Field>
@@ -366,7 +366,7 @@ export function LocationsPage({ locations, run }) {
       <Drawer open={ed.open} onClose={ed.close} title={ed.editing ? 'Edit location' : 'Add a location'} footer={<DrawerFooter ed={ed} saveLabel="Add location" />}>
         <form id="hwl-form" onSubmit={ed.save}>
           <Field label="Image *"><ImageUpload value={f.image} onChange={set('image')} purpose="location" aspect="1 / 1" /></Field>
-          <Field label="Location name *" hint="Use the locality name, e.g. Golf Course Road — the card links to its properties"><Input value={f.name} onChange={set('name')} placeholder="e.g. Golf Course Road" /></Field>
+          <Field label="Location name *" hint="Use the locality name, e.g. Airport Road — the card links to its properties"><Input value={f.name} onChange={set('name')} placeholder="e.g. Airport Road" /></Field>
           <Field label="Count text" hint="Shown under the name"><Input value={f.count} onChange={set('count')} placeholder="e.g. 142 Projects" /></Field>
         </form>
       </Drawer>
@@ -402,7 +402,7 @@ export function OffersPage({ offers, run, properties = [] }) {
         columns={[
           { label: 'Price', render: o => <span className="gold">{o.price}</span> },
           { label: 'Location', render: o => <span className="muted hwl-ellipsis">{o.location}</span>, hideSm: true, hideGrid: true },
-          { label: 'Opens', render: o => o.link ? <span className="hwl-ellipsis" title={o.link}>{properties.find(p => o.link === propertyUrl(p))?.title || o.link}</span> : <span className="muted">Search for the name</span>, hideSm: true },
+          { label: 'Opens', render: o => o.link ? <span className="hwl-ellipsis" title={o.link}>{properties.find(p => currentPropertyLink(o.link, properties) === propertyUrl(p))?.title || o.link}</span> : <span className="muted">Search for the name</span>, hideSm: true },
         ]}
         actions={() => [
           { label: 'Edit', icon: Icon.edit, onClick: ed.openEdit, primary: true },
@@ -418,7 +418,7 @@ export function OffersPage({ offers, run, properties = [] }) {
         <form id="hwl-form" onSubmit={ed.save}>
           <Field label="Image *"><ImageUpload value={f.image} onChange={set('image')} purpose="offer" aspect="3 / 2" /></Field>
           <div className="hwd-form-grid">
-            <Field label="Project *" full><Input value={f.title} onChange={set('title')} placeholder="e.g. BPTP DownTown 66" /></Field>
+            <Field label="Project *" full><Input value={f.title} onChange={set('title')} placeholder="e.g. Green Valley Residency" /></Field>
             <Field label="Price"><Input value={f.price} onChange={set('price')} placeholder="₹5.20 Cr" /></Field>
             <Field label="Badge"><Input value={f.badge} onChange={set('badge')} placeholder="NAVRATRI SPECIAL" /></Field>
             <Field label="Location" full><Input value={f.location} onChange={set('location')} placeholder="Sector 66, Chandigarh" /></Field>
@@ -516,7 +516,7 @@ export function RecommendedPage({ items, run, properties = [] }) {
           )}
           <Field label="Image *"><div style={{ maxWidth: 300 }}><ImageUpload value={f.image} onChange={set('image')} purpose="recommended" aspect="1 / 1" /></div></Field>
           <div className="hwd-form-grid">
-            <Field label="Name *" full><Input value={f.title} onChange={set('title')} placeholder="e.g. M3M Brabus Residences" /></Field>
+            <Field label="Name *" full><Input value={f.title} onChange={set('title')} placeholder="e.g. Green Valley Residency" /></Field>
             <Field label="Price"><Input value={f.price} onChange={set('price')} placeholder="e.g. ₹20.00 Cr" /></Field>
             <Field label="Badge" hint="Optional pill on the top-left of the card — leave empty for none"><Input value={f.badge} onChange={set('badge')} placeholder="e.g. Hot Deal" /></Field>
             <Field label="Location" full><Input value={f.location} onChange={set('location')} placeholder="e.g. Sector 17, Chandigarh" /></Field>

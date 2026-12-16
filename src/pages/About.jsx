@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import API from "../utils/api";
-import TestimonialCards, { FALLBACK_TESTIMONIALS } from "../components/TestimonialCards";
+import TestimonialCards from "../components/TestimonialCards";
 import leaderPlaceholder from "../images/team-placeholder.svg";
 
 const GOLD = "#D4AF37";
@@ -28,27 +28,6 @@ const leaders = [
   { name: "Team Member 4", role: "Manager", text: "Short introduction of the team member goes here." },
 ];
 
-const blogs = [
-  {
-    date: "JUL 30, 2026",
-    category: "REAL ESTATE NEWS",
-    title: "Moti Nagar Metro Station on Delhi Metro Blue Line",
-    text: "Explore connectivity, location advantages and the role of the Blue Line in West Delhi real estate.",
-  },
-  {
-    date: "JUL 29, 2026",
-    category: "REAL ESTATE NEWS",
-    title: "BPTP Downtown 66 Phase 2 Is Here",
-    text: "A look at the new phase and what buyers should know about the Gurgaon development.",
-  },
-  {
-    date: "JUL 28, 2026",
-    category: "REAL ESTATE NEWS",
-    title: "Sector 49 Gurgaon: Real Estate Prices & Metro Expansion",
-    text: "Understand the locality, connectivity and changing real estate landscape of Sector 49 Gurgaon.",
-  },
-];
-
 
 export default function About() {
   const [testimonials, setTestimonials] = useState(undefined);
@@ -57,7 +36,15 @@ export default function About() {
     API.get("/testimonials").then((r) => alive && setTestimonials(r.data || [])).catch(() => alive && setTestimonials(null));
     return () => { alive = false; };
   }, []);
-  const testimonialList = testimonials === null ? FALLBACK_TESTIMONIALS : testimonials || [];
+  const testimonialList = testimonials || [];
+
+  // newest articles from Admin → Blog
+  const [blogs, setBlogs] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    API.get("/blogs").then((r) => alive && setBlogs((r.data || []).slice(0, 3))).catch(() => {});
+    return () => { alive = false; };
+  }, []);
   return (
     <div className="about-page">
 
@@ -453,6 +440,7 @@ export default function About() {
           BLOGS
       ========================================================= */}
 
+      {blogs.length > 0 && (
       <section className="about-section about-news">
 
         <div className="about-container">
@@ -487,21 +475,12 @@ export default function About() {
 
               <article
                 className="blog-card"
-                key={blog.title}
+                key={blog.slug || blog.id}
               >
 
                 <div className="blog-image">
 
-                  <img
-                    src={`https://images.unsplash.com/photo-${
-                      blog.title.includes("Moti")
-                        ? "1477959858617-67f85cf4f1df"
-                        : blog.title.includes("BPTP")
-                        ? "1564013799919-ab600027ffc6"
-                        : "1560518883-ce09059eeffa"
-                    }?auto=format&fit=crop&w=900&q=82`}
-                    alt="Real estate news"
-                  />
+                  {blog.image && <img src={blog.image} alt={blog.title} />}
 
                   <span>
                     {blog.category}
@@ -513,7 +492,7 @@ export default function About() {
                 <div className="blog-content">
 
                   <small>
-                    {blog.date}
+                    {blog.publishedAt && new Date(blog.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                   </small>
 
                   <h3>
@@ -521,10 +500,10 @@ export default function About() {
                   </h3>
 
                   <p>
-                    {blog.text}
+                    {blog.excerpt}
                   </p>
 
-                  <a href="/blog/">
+                  <a href={`/blog/${blog.slug}`}>
                     Read Article <span>→</span>
                   </a>
 
@@ -539,6 +518,7 @@ export default function About() {
         </div>
 
       </section>
+      )}
 
 
       {/* =========================================================

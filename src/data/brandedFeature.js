@@ -21,13 +21,13 @@ export const BRANDED_FEATURE_DEFAULTS = {
   side: {
     image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=500&h=900&fit=crop',
     label: 'MAYADHAR ESTATE',
-    brand: 'BRABUS',
+    brand: 'BRANDED',
     sub: 'RESIDENCES',
     tagline: 'POWER. PRESTIGE. PERFECTION.',
-    note: 'COMING TO',
-    location: 'SECTOR 58, GURGAON',
-    footer: '4 & 5 BHK • STARTING FROM ₹20 CR*',
-    link: '/search?q=brabus',
+    note: '',
+    location: '',
+    footer: '',
+    link: '/search?category=branded',
   },
 }
 

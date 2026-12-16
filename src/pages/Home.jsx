@@ -8,7 +8,8 @@ import PropertyCard from '../components/PropertyCard'
 import RecommendedProperties from '../components/RecommendedProperties'
 import TrendingProjects from '../components/TrendingProjects'
 import DeveloperSection from '../components/DeveloperSection'
-import TestimonialCards, { FALLBACK_TESTIMONIALS } from '../components/TestimonialCards'
+import TestimonialCards from '../components/TestimonialCards'
+import { bhkMatcher } from '../utils/propertySearch'
 import { currentPropertyLink } from '../utils/slug'
 import { DEFAULT_HEADINGS, mergeHeadings, HeadingText } from '../data/homeHeadings'
 import './Home.css'
@@ -89,8 +90,7 @@ export default function Home(){
 
         setBanners(b.data)
 
-        // homepage sections are Gurugram/India — Dubai listings live on the Dubai page only
-        setProperties((p.data || []).filter((x) => x.category !== 'dubai' && String(x.city || '').trim().toLowerCase() !== 'dubai'))
+        setProperties(p.data || [])
 
         setLocations(l.data)
 
@@ -143,79 +143,6 @@ export default function Home(){
         p => p.category === 'trending'
       )
       .slice(0, 4)
-
-
-  const luxury =
-    properties
-      .filter(
-        p =>
-          [
-            '₹19',
-            '₹28',
-            '₹16',
-            '₹5.2'
-          ].some(
-            v =>
-              p.priceRange &&
-              p.priceRange.includes(v)
-          )
-          ||
-          p.category === 'trending'
-      )
-      .slice(0, 4)
-
-
-  const luxuryExact = [
-
-    properties.find(
-      p =>
-        p.title &&
-        p.title.includes(
-          'Oberoi Three Sixty'
-        )
-    )
-    ||
-    properties.find(
-      p =>
-        p.title &&
-        p.title.includes('BPTP')
-    )
-    ||
-    luxury[0],
-
-    properties.find(
-      p =>
-        p.title &&
-        p.title.includes(
-          'Experion One 42'
-        )
-    )
-    ||
-    luxury[1],
-
-    properties.find(
-      p =>
-        p.title &&
-        p.title.includes(
-          'Max Estate 59'
-        )
-    )
-    ||
-    luxury[2],
-
-    properties.find(
-      p =>
-        p.title &&
-        p.title.includes(
-          'BPTP DownTown'
-        )
-    )
-    ||
-    luxury[3]
-
-  ]
-    .filter(Boolean)
-    .slice(0, 4)
 
 
   const commercial =
@@ -315,82 +242,6 @@ export default function Home(){
 
 
   /* ==============================
-     FALLBACKS
-  ============================== */
-
-  const commercialDisplay =
-    commercial.length >= 4
-      ? commercial
-      : properties.slice(4, 8)
-
-
-  const scoDisplay =
-    sco.length >= 4
-      ? sco
-      : properties.slice(8, 12)
-
-
-  const luxuryDisplay =
-    luxuryExact.length >= 4
-      ? luxuryExact
-      : trending
-
-
-  /* ==============================
-     BUDGET
-  ============================== */
-
-  const budgetBuckets = [
-
-    {
-      label: 'Under ₹1 Cr',
-      sub: 'View Projects',
-      count: '320+ Properties',
-      img:
-        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=280&fit=crop',
-      link: '/search?budget=under1'
-    },
-
-    {
-      label: '₹1 Crore - ₹5 Crore',
-      sub: 'View Projects',
-      count: '980+ Properties',
-      img:
-        'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=400&h=280&fit=crop',
-      link: '/search?budget=1-5'
-    },
-
-    {
-      label: '₹5 Crore - ₹10 Crore',
-      sub: 'View Projects',
-      count: '760+ Properties',
-      img:
-        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=280&fit=crop',
-      link: '/search?budget=5-10'
-    },
-
-    {
-      label: '₹10 Crore - ₹20 Crore',
-      sub: 'View Projects',
-      count: '410+ Properties',
-      img:
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=280&fit=crop',
-      link: '/search?budget=10-20'
-    },
-
-    {
-      label: '₹20 Crore+',
-      sub: 'View Projects',
-      count: '180+ Properties',
-      img:
-        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=280&fit=crop',
-      link: '/search?budget=20plus'
-    }
-
-  ]
-
-
-  /* ==============================
      BHK
   ============================== */
 
@@ -399,8 +250,6 @@ export default function Home(){
     {
       name: 'Studio',
       sub: 'Apartment',
-      place: 'in Chandigarh',
-      count: '320+ Properties',
       dark: false,
       img:
         'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&h=500&fit=crop'
@@ -408,8 +257,7 @@ export default function Home(){
 
     {
       name: '1 BHK',
-      sub: 'in Chandigarh',
-      count: '980+ Properties',
+      sub: 'Homes',
       dark: false,
       img:
         'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400&h=500&fit=crop'
@@ -417,8 +265,7 @@ export default function Home(){
 
     {
       name: '2 BHK',
-      sub: 'in Chandigarh',
-      count: '1,450+ Properties',
+      sub: 'Homes',
       dark: false,
       img:
         'https://images.unsplash.com/photo-1600210492493-0946911123ea?w=400&h=500&fit=crop'
@@ -426,8 +273,7 @@ export default function Home(){
 
     {
       name: '3 BHK',
-      sub: 'in Chandigarh',
-      count: '760+ Properties',
+      sub: 'Homes',
       dark: false,
       img:
         'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&h=500&fit=crop'
@@ -435,8 +281,7 @@ export default function Home(){
 
     {
       name: '4 BHK',
-      sub: 'in Chandigarh',
-      count: '410+ Properties',
+      sub: 'Homes',
       dark: false,
       img:
         'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&h=500&fit=crop'
@@ -444,8 +289,7 @@ export default function Home(){
 
     {
       name: '5 BHK',
-      sub: 'in Chandigarh',
-      count: '180+ Properties',
+      sub: 'Homes',
       dark: false,
       img:
         'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400&h=500&fit=crop'
@@ -453,8 +297,7 @@ export default function Home(){
 
     {
       name: 'Penthouse',
-      sub: 'in Chandigarh',
-      count: '95+ Properties',
+      sub: 'Homes',
       dark: true,
       img:
         'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=500&fit=crop'
@@ -464,89 +307,20 @@ export default function Home(){
 
 
   /* ==============================
-     BUILDERS
-  ============================== */
-
-  const buildersFallback =
-    builders.length
-      ? builders
-      : [
-
-          {
-            id: 'b1',
-            name: 'DLF Homes',
-            logo:
-              'https://via.placeholder.com/140x70/0B2B4A/FFFFFF?text=DLF',
-            projects: '17 Projects'
-          },
-
-          {
-            id: 'b2',
-            name: 'M3M India',
-            logo:
-              'https://via.placeholder.com/140x70/1e3a5f/FFFFFF?text=M3M',
-            projects: '41 Projects'
-          },
-
-          {
-            id: 'b3',
-            name: 'Oberoi Realty',
-            logo:
-              'https://via.placeholder.com/140x70/1a1a1a/D4AF37?text=OBEROI',
-            projects: '1 Project'
-          },
-
-          {
-            id: 'b4',
-            name: 'MVN Infrastructure',
-            logo:
-              'https://via.placeholder.com/140x70/0A1931/D4AF37?text=MVN',
-            projects: '2 Projects'
-          },
-
-          {
-            id: 'b5',
-            name: 'Godrej Properties',
-            logo:
-              'https://via.placeholder.com/140x70/ffffff/0B2B4A?text=GODREJ',
-            projects: '25 Projects'
-          },
-
-          {
-            id: 'b6',
-            name: 'BPTP Limited',
-            logo:
-              'https://via.placeholder.com/140x70/111111/ffffff?text=BPTP',
-            projects: '13 Projects'
-          },
-
-          {
-            id: 'b7',
-            name: 'Trump Towers',
-            logo:
-              'https://via.placeholder.com/140x70/0A0A0A/D4AF37?text=TRUMP',
-            projects: '3 Projects'
-          },
-
-          {
-            id: 'b8',
-            name: 'Kreeva',
-            logo:
-              'https://via.placeholder.com/140x70/fff8e1/D4AF37?text=KREEVA',
-            projects: '2 Projects'
-          }
-
-        ]
-
-
-  /* ==============================
      TESTIMONIALS
   ============================== */
 
   // saved links like /property/p8 → the property's current web address
   const withLinks = (list) => (list || []).map((x) => (x?.link ? { ...x, link: currentPropertyLink(x.link, properties) } : x))
 
-  const testimonialsFallback = testimonials === null ? FALLBACK_TESTIMONIALS : testimonials
+  const testimonialList = testimonials || []
+
+  // live number of listings for each BHK card
+  const bhkCount = (name) => {
+    const matches = bhkMatcher(name)
+    const n = properties.filter(matches).length
+    return n ? `${n} ${n === 1 ? 'Property' : 'Properties'}` : 'No listings yet'
+  }
 
 
   // "Which BHK suits your lifestyle best?" — shown inside TrendingProjects, between
@@ -713,7 +487,7 @@ export default function Home(){
                       marginTop: 8
                     }}
                   >
-                    {b.count}
+                    {bhkCount(b.name)}
                   </div>
                 </div>
 
@@ -889,7 +663,7 @@ export default function Home(){
           CUSTOMER TESTIMONIALS - PREMIUM
       ========================================= */}
 
-      {testimonialsFallback?.length > 0 && (
+      {testimonialList?.length > 0 && (
       <section
         className="container hw-testimonials-premium"
         style={{
@@ -927,7 +701,7 @@ export default function Home(){
 
 
   {/* Testimonial Cards (managed in Admin → Testimonials) */}
-  <TestimonialCards items={testimonialsFallback} limit={4} />
+  <TestimonialCards items={testimonialList} limit={4} />
 
 </section>
 

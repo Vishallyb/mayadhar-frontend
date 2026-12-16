@@ -1,25 +1,10 @@
 import { useEffect, useState } from "react";
 
-import s1 from "../images/s1.webp";
-import s2 from "../images/s2.webp";
-import s3 from "../images/s3.webp";
 import BannerLink from "./BannerLink";
 
 export default function PremiumAutoSlider({ banners = [] }) {
 
-  const fallbackSlides = [
-    {
-      image: s1,
-    },
-    {
-      image: s2,
-    },
-    {
-      image: s3,
-    },
-  ];
-
-  const slides = banners.length ? banners : fallbackSlides;
+  const slides = banners;
 
   const [active, setActive] = useState(0);
   // Phones: 2:1 mobile images (Admin → Banners → Image slider → Mobile image) once EVERY
@@ -35,6 +20,8 @@ export default function PremiumAutoSlider({ banners = [] }) {
 
     return () => clearInterval(timer);
   }, [slides.length]);
+
+  if (!slides.length) return null; // shown once banners are added in Admin
 
   return (
     <section className={`hw-image-slider${mobileBanners ? " hw-slider-m-banner" : ""}`}>

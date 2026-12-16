@@ -148,7 +148,7 @@ export function DevelopersPage({ items, run, properties = [] }) {
       <Drawer wide open={ed.open} onClose={ed.close} title={ed.editing ? `Edit: ${ed.editing.name}` : 'Add a developer'} footer={<DrawerFooter ed={ed} saveLabel="Add developer" />}>
         <form id="hwl-form" onSubmit={ed.save}>
           <div className="hwd-form-grid">
-            <Field label="Developer name *" full><Input value={f.name} onChange={setName} placeholder="e.g. DLF Homes" /></Field>
+            <Field label="Developer name *" full><Input value={f.name} onChange={setName} placeholder="e.g. ABC Builders" /></Field>
             <Field label="Web address (slug)" full>
               <div className="hwp-slug">
                 <span>{window.location.host}/developer/</span>
@@ -168,7 +168,7 @@ export function DevelopersPage({ items, run, properties = [] }) {
               <textarea className="hwa-input no-icon" style={textarea} rows={4} value={f.description} onChange={e => set('description')(e.target.value)} placeholder="A few lines about the developer, its history and landmark projects." />
             </Field>
             <Field label="Other names" full hint="Comma separated — other ways this developer is written in a property's “Developer / Builder” field, e.g. DLF, DLF Ltd">
-              <Input value={f.aliases} onChange={set('aliases')} placeholder="e.g. DLF, DLF Limited" />
+              <Input value={f.aliases} onChange={set('aliases')} placeholder="e.g. ABC, ABC Limited" />
             </Field>
             <Field label="Show on website" full>
               <label style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 13, textTransform: 'none', letterSpacing: 0, fontWeight: 500 }}>

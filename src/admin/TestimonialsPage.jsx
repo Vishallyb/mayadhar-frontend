@@ -134,7 +134,7 @@ export function TestimonialsPage({ items, run }) {
 
           <div className="hwd-form-grid">
             <Field label="Customer name *"><Input value={f.name} onChange={set('name')} placeholder="e.g. Neha Gupta" /></Field>
-            <Field label="Line under the name" hint="Optional — e.g. Bought a 3 BHK at DLF Privana"><Input value={f.role} onChange={set('role')} placeholder="Verified buyer" /></Field>
+            <Field label="Line under the name" hint="Optional — e.g. Bought a 3 BHK at Green Valley"><Input value={f.role} onChange={set('role')} placeholder="Verified buyer" /></Field>
             <Field label="Review *" full hint={`${f.text.length}/${MAX_TEXT} characters — about 150–250 reads best`}>
               <textarea className="hwa-input no-icon hwt-textarea" rows={5} value={f.text} onChange={e => set('text')(e.target.value)} placeholder="What did the customer say about Mayadhar Estate?" />
             </Field>

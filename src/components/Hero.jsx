@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 import BannerLink from "./BannerLink";
-import bn1 from "../images/bn1.png";
-import bn2 from "../images/bn2.png";
 
 export default function Hero({ banners = [] }) {
   const [idx, setIdx] = useState(0);
@@ -9,8 +7,8 @@ export default function Hero({ banners = [] }) {
   const hero = banners.length
     ? banners
     : [
-        { image: bn2 },
-        { image: bn1 },
+        { image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85" },
+        { image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85" },
       ];
 
   // Phones always show a 2:1 banner (sizes in imageFrames.css): the banner's mobile image

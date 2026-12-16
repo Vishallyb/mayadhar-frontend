@@ -53,7 +53,7 @@ export const TYPE_OPTIONS = [
 ];
 export const CATEGORY_OPTIONS = [
   ["", "All Projects"], ["trending", "Trending"], ["upcoming", "Upcoming"],
-  ["newlaunch", "New Launch"], ["branded", "Branded"], ["luxury", "Luxury"], ["commercial", "Commercial"], ["sco", "SCO"], ["dubai", "Dubai"],
+  ["newlaunch", "New Launch"], ["branded", "Branded"], ["luxury", "Luxury"], ["commercial", "Commercial"], ["sco", "SCO"],
 ];
 export const BHK_OPTIONS = ["Studio", "1 BHK", "2 BHK", "3 BHK", "4 BHK", "5 BHK"];
 
@@ -210,11 +210,6 @@ export const applyFilters = (properties, f, { offerTitles = [] } = {}) => {
 
   const out = properties.filter(p => {
     const place = placeOf(p)
-    // Dubai listing = Dubai section OR city Dubai (whatever section it was added under).
-    // They appear only on the Dubai page or when Dubai is the chosen city.
-    const dubai = p.category === 'dubai' || norm(place.city) === 'dubai'
-    const wantDubai = String(f.category).toLowerCase() === 'dubai'
-    if (dubai && !wantDubai && norm(f.city) !== 'dubai') return false
     if (words.length) {
       const hay = norm(`${p.title} ${p.location} ${p.developer} ${typesOf(p).join(' ')} ${p.bhk} ${place.locality} ${place.city}`)
       if (!words.every(w => hay.includes(w))) return false
@@ -231,8 +226,7 @@ export const applyFilters = (properties, f, { offerTitles = [] } = {}) => {
     if (f.category) {
       const c = f.category.toLowerCase()
       // sections (incl. Branded / Luxury) match exactly; "festival" = has an offer
-      if (c === 'dubai') { if (!dubai) return false }
-      else if (c === 'festival') { if (!offers.some(o => norm(p.title).includes(o) || o.includes(norm(p.title)))) return false }
+      if (c === 'festival') { if (!offers.some(o => norm(p.title).includes(o) || o.includes(norm(p.title)))) return false }
       else if (String(p.category).toLowerCase() !== c) return false
     }
     return true
@@ -263,6 +257,6 @@ export const resultsTitle = (f) => {
   const bits = []
   if (f.bhk) bits.push(/bhk|studio/i.test(f.bhk) ? f.bhk : `${f.bhk} BHK`)
   bits.push(f.type ? (TYPE_LABELS[norm(f.type)] || f.type) : 'Properties')
-  const where = f.locality || f.city || (String(f.category).toLowerCase() === 'dubai' ? 'Dubai' : 'Chandigarh')
+  const where = f.locality || f.city || 'Chandigarh'
   return `${bits.join(' ')} in ${where}`
 }

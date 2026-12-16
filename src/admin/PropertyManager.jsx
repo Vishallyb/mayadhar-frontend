@@ -141,8 +141,6 @@ function PropertyForm({ initial, editingId, counts, onSaved, onCancel, typeOptio
     // keep the type sensible for the section, and pre-fill the matching status
     type: ['commercial', 'sco'].includes(c.id) || ['Commercial', 'Retail', 'SCO'].includes(prev.type) ? c.defaultType : prev.type,
     status: c.status || prev.status,
-    // Dubai section → Dubai location (localities list switches with it)
-    ...(c.city && prev.city !== c.city ? { city: c.city, locality: '' } : {}),
   }))
 
   const missing = REQUIRED.filter(([k]) => !String(f[k] || '').trim())
@@ -238,11 +236,11 @@ function PropertyForm({ initial, editingId, counts, onSaved, onCancel, typeOptio
         <Step n="3" title="Basic details" sub="Shown on the property card and the top of the detail page.">
           <div className="hwp-grid">
             <Field label="Project name" required error={errorFor('title')} full>
-              <input className="hwa-input no-icon" value={f.title} onChange={e => setTitle(e.target.value)} placeholder="e.g. M3M Brabus Residences" />
+              <input className="hwa-input no-icon" value={f.title} onChange={e => setTitle(e.target.value)} placeholder="e.g. Green Valley Residences" />
             </Field>
-            <Field label="Web address (slug)" full hint={editingId && initial.slug && slugify(f.slug) !== initial.slug ? `Old link /property/${initial.slug} will redirect to the new one` : 'Lowercase words joined by hyphens — made from the name, or type your own'}>
+            <Field label="Web address (slug)" full hint={editingId && initial.slug && slugify(f.slug) !== initial.slug ? `Old link /${initial.slug} will redirect to the new one` : 'Lowercase words joined by hyphens — made from the name, or type your own'}>
               <div className="hwp-slug">
-                <span>{window.location.host}/property/</span>
+                <span>{window.location.host}/</span>
                 <input className="hwa-input no-icon" value={f.slug} onChange={e => { setSlugTouched(true); set('slug', slugTyping(e.target.value)) }} onBlur={() => set('slug', slugify(f.slug || f.title))} placeholder={slugify(f.title) || 'm3m-brabus-residences'} />
                 {f.title && slugify(f.title) !== f.slug && <button type="button" className="hwa-mini" onClick={() => { setSlugTouched(false); set('slug', slugify(f.title)) }}>Use name</button>}
               </div>
@@ -306,7 +304,7 @@ function PropertyForm({ initial, editingId, counts, onSaved, onCancel, typeOptio
         <Step n="5" title="Overview" sub="The opening section of the detail page — description, image overlay text and an optional video.">
           <div className="hwp-grid">
             <Field label="Description" full hint="A few lines about the project. Long text gets a “Read more” link.">
-              <textarea className="hwa-input no-icon hwp-textarea" rows={5} value={f.overview} onChange={e => set('overview', e.target.value)} placeholder="e.g. M3M Brabus Residences is an ultra-luxury residential development by M3M India in collaboration with BRABUS…" />
+              <textarea className="hwa-input no-icon hwp-textarea" rows={5} value={f.overview} onChange={e => set('overview', e.target.value)} placeholder="e.g. Green Valley Residences is an ultra-luxury residential development by M3M India in collaboration with BRABUS…" />
             </Field>
             <Field label="Image overlay title" hint="Shown on the photo slider">
               <input className="hwa-input no-icon" value={f.tagline} onChange={e => set('tagline', e.target.value)} placeholder="e.g. A New Icon Rises" />

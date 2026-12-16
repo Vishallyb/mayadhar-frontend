@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import API from "../utils/api";
+import { SEARCH_CITIES } from "../data/searchOptions";
 import { applyMeta } from "../utils/seo";
 import "./sell.css";
 
 const TYPES = ["Apartment", "Villa", "Builder Floor", "Plot", "Penthouse", "Commercial / Office", "Shop / SCO"];
-const LOCATIONS = ["Southern Peripheral Road", "Dwarka Expressway", "Sohna Road", "New Gurugram", "Golf Course Road", "Golf Course Extension Road", "Other"];
+const LOCATIONS = [...SEARCH_CITIES, "Other"];
 const EMPTY = { name: "", phone: "", email: "", type: "", location: "", project: "", config: "", area: "", price: "", message: "", website: "" };
 
 // /sell — owners list their property; saved in Admin → Enquiries and emailed to leads@
@@ -99,7 +100,7 @@ export default function Sell() {
                       {LOCATIONS.map((t) => <option key={t}>{t}</option>)}
                     </select>
                   </label>
-                  <label className="full">Project / society name<input value={f.project} onChange={set("project")} placeholder="e.g. DLF The Crest, Sector 54" /></label>
+                  <label className="full">Project / society name<input value={f.project} onChange={set("project")} placeholder="e.g. Green Valley Residency, Sector 82" /></label>
                   <label>Configuration<input value={f.config} onChange={set("config")} placeholder="e.g. 3 BHK" /></label>
                   <label>Size<input value={f.area} onChange={set("area")} placeholder="e.g. 1,850 sq.ft." /></label>
                   <label className="full">Expected price<input value={f.price} onChange={set("price")} placeholder="e.g. ₹2.5 Cr" /></label>

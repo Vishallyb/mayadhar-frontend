@@ -99,7 +99,7 @@ const withUnit = (v) => {
   return m && m[2] ? <>{m[1]} <small className="pd-unit">{m[2]}</small>{m[3]}</> : v;
 };
 // homepage section → badge on the mobile hero
-const SECTION_LABEL = { newlaunch: "New Launch", upcoming: "Upcoming", trending: "Trending", recommended: "Featured", luxury: "Luxury", branded: "Branded", commercial: "Commercial", sco: "SCO", dubai: "Dubai" };
+const SECTION_LABEL = { newlaunch: "New Launch", upcoming: "Upcoming", trending: "Trending", recommended: "Featured", luxury: "Luxury", branded: "Branded", commercial: "Commercial", sco: "SCO" };
 
 // Haryana RERA numbers are shown in full: GGM/… → RC/REP/HARERA/GGM/… (no double prefix)
 const reraNo = (n) => { const v = String(n || "").trim(); return /^GGM\//i.test(v) ? `RC/REP/HARERA/${v}` : v; };
@@ -293,7 +293,8 @@ const NAV = [
 ];
 
 export default function PropertyDetailPage() {
-  const { id } = useParams();
+  const params = useParams();
+  const id = params.id || params.slug; // /property/:id (old links) or /:slug
   const navigate = useNavigate();
   const [p, setP] = useState(null);
   const [all, setAll] = useState([]);
@@ -317,8 +318,9 @@ export default function PropertyDetailPage() {
       .then(([one, list]) => {
         if (!alive) return;
         setP(one.data); setAll(list.data || []); setStatus("ok");
-        // opened by id or an old slug → show the current slug in the address bar
-        if (one.data?.slug && one.data.slug !== id) navigate(`/property/${one.data.slug}${window.location.search}${window.location.hash}`, { replace: true });
+        // old /property/… link, id or old slug → show the current address in the address bar
+        const url = propertyUrl(one.data);
+        if (window.location.pathname !== url) navigate(`${url}${window.location.search}${window.location.hash}`, { replace: true });
       })
       .catch(() => alive && setStatus("missing"));
     return () => { alive = false; };
@@ -509,7 +511,7 @@ export default function PropertyDetailPage() {
               <span className="pd-hero-eyebrow">{(p.propertyTypeDetail || typesOf(p).join(" · ") || "Residential").toUpperCase()}</span>
               {SECTION_LABEL[p.category] && <span className="pd-m-pill">{SECTION_LABEL[p.category]}</span>}
               <h1>{p.title}</h1>
-              <span className="pd-m-city">{d.place.city || "Gurugram"}</span>
+              <span className="pd-m-city">{d.place.city}</span>
               <p><i className="pd-hf-pin" aria-hidden="true"><Icon n="pin" size={15} /></i>{p.location}</p>
             </div>
             <div className="pd-glass pd-hero-facts">

@@ -10,8 +10,8 @@ export const slugTyping = (s = '') =>
   String(s).toLowerCase().normalize('NFKD').replace(/\p{M}/gu, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+/, '').slice(0, 90)
 
-// Link to a property's detail page — its slug, or its id for old data
-export const propertyUrl = (p) => `/property/${encodeURIComponent(p?.slug || p?.id || '')}`
+// Link to a property's detail page — your-domain.com/<slug>; data without a slug opens by id
+export const propertyUrl = (p) => p?.slug ? `/${encodeURIComponent(p.slug)}` : `/property/${encodeURIComponent(p?.id || '')}`
 
 // A saved link like "/property/p8" or an old slug → the property's current address.
 // Used for banner / Recommended links that were saved before a slug changed.
@@ -20,7 +20,7 @@ export const currentPropertyLink = (link, properties = []) => {
   if (!m) return link
   const key = decodeURIComponent(m[1])
   const p = properties.find((x) => x.slug === key || x.id === key || (x.oldSlugs || []).includes(key))
-  return p?.slug ? `/property/${p.slug}${m[2]}` : link
+  return p?.slug ? `${propertyUrl(p)}${m[2]}` : link
 }
 
 // Blog articles live at the top level: your-domain.com/<slug>

@@ -67,7 +67,6 @@ export default function App(){
         <Route path="/admin/dashboard" element={<Protected><Suspense fallback={<div style={{ minHeight: '100vh', background: '#0b0b0b' }} />}><Dashboard/></Suspense></Protected>}/>
         <Route path="/contact" element={<Contact />} />
         <Route path="/sell" element={<Sell />} />
-        <Route path="/dubai" element={<ToSearch preset={{ category: 'dubai' }}/>}/>
         {/* your-domain.com/<slug>: SEO page (Admin → SEO Pages) or blog article — fixed pages above always win */}
         <Route path="/:slug" element={<TopLevelPage />} />
         <Route path="*" element={<Navigate to="/" replace/>}/>

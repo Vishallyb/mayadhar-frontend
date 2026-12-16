@@ -58,14 +58,6 @@ export const CATEGORIES = [
     shows: 'Homepage → "SCO Projects in Chandigarh" (4 newest)',
     defaultType: 'SCO',
   },
-  {
-    id: 'dubai',
-    label: 'Dubai',
-    icon: '🌴',
-    shows: 'Navbar → "Dubai" page only (not on the homepage)',
-    defaultType: 'Apartment',
-    city: 'Dubai', // picking this section switches the location to Dubai
-  },
 ]
 
 export const categoryById = (id) => CATEGORIES.find(c => c.id === id) || CATEGORIES[0]

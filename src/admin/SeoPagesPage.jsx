@@ -190,7 +190,7 @@ export function SeoPagesPage({ items, run, properties = [] }) {
                   {CATEGORY_OPTIONS.map(([v, text]) => <option key={v} value={v}>{v ? text : 'Any section'}</option>)}
                 </Select>
               </Field>
-              <Field label="Keyword" hint="Optional — e.g. a developer name like “DLF”">
+              <Field label="Keyword" hint="Optional — e.g. a developer name like “ABC Builders”">
                 <Input value={f.q} onChange={set('q')} placeholder="Any" maxLength={120} />
               </Field>
             </div>
