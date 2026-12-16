@@ -7,8 +7,8 @@ export default function Hero({ banners = [] }) {
   const hero = banners.length
     ? banners
     : [
-        { image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=85" },
-        { image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85" },
+        { image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&h=533&q=85" },
+        { image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&h=533&q=85" },
       ];
 
   // Phones always show a 2:1 banner (sizes in imageFrames.css): the banner's mobile image
@@ -52,8 +52,8 @@ export default function Hero({ banners = [] }) {
             }${banner.mobileImage ? "" : " hw-slide-nomobile"}`}
           >
             <BannerLink link={banner.link} label={banner.title} className="hw-slide-link">
-              {/* phones, no mobile image: blurred copy fills the 2:1 frame behind the whole banner */}
-              {!banner.mobileImage && <span className="hw-m-blur" aria-hidden="true" style={{ backgroundImage: `url("${banner.image}")` }} />}
+              {/* blurred copy fills any space around a banner that is not the frame's shape */}
+              <span className="hw-m-blur" aria-hidden="true" style={{ backgroundImage: `url("${banner.image}")` }} />
               <picture>
                 {banner.mobileImage && <source media="(max-width: 768px)" srcSet={banner.mobileImage} />}
                 <img

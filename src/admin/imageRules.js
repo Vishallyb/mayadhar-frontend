@@ -11,7 +11,7 @@ const exact = (w, h) => { const r = w / h; return [+(r * (1 - TOLERANCE)).toFixe
 
 export const IMAGE_RULES = {
   // banners: full-width, shown cropped to fit any screen — a looser shape is fine
-  hero:     { label: 'Hero banner',      minW: 1600, minH: 400,  ratio: exact(4, 1),   shapeName: '4:1 (wide)', ideal: '2400 × 600 px' },
+  hero:     { label: 'Hero banner',      minW: 1600, minH: 533,  ratio: exact(3, 1),   shapeName: '3:1 (wide)', ideal: '2400 × 800 px' },
   // phones: hero banners + offer strip (Admin → Banners → Mobile image)
   mobileBanner: { label: 'Mobile banner', minW: 800, minH: 400, ratio: exact(2, 1), shapeName: '2:1 (wide)', ideal: '1080 × 540 px' },
   slider:   { label: 'Image slider',     minW: 1360, minH: 200,  ratio: exact(34, 5),  shapeName: '34:5 (very wide strip)', ideal: '1700 × 250 px' },

@@ -203,10 +203,20 @@
   }
 
   /* first screen = banner + search box + start of the offer banner (like 100acres).
-     Banner image area is exactly 4:1 = the hero upload size (2400 × 600, checked in
-     the admin), so uploads show whole. cover only trims older 3:1 banners. */
-  .hw-home-hero .hw-hero { height: calc(72px + 100vw / 4) !important; min-height: 0 !important; max-height: none !important; }
-  .hw-home-hero .hw-hero .hw-slide img { object-fit: cover !important; object-position: center !important; }
+     Banner image area is 3:1 = the hero upload size (2400 × 800, checked in the
+     admin). Images are never cropped: an older 4:1 banner shows whole, over a
+     blurred copy of itself. */
+  .hw-home-hero .hw-hero { height: calc(72px + 100vw / 3) !important; min-height: 0 !important; max-height: none !important; }
+  .hw-home-hero .hw-hero .hw-slide-link { display: block; position: relative; height: 100%; overflow: hidden; }
+  .hw-home-hero .hw-hero .hw-m-blur {
+    display: block; position: absolute; inset: -24px;
+    background-size: cover; background-position: center;
+    filter: blur(16px) brightness(.85);
+  }
+  .hw-home-hero .hw-hero .hw-slide img {
+    position: relative; z-index: 1;
+    object-fit: contain !important; object-position: center !important; background: transparent !important;
+  }
   /* banner image starts below the 72px navbar so its artwork isn't covered */
   .hw-home-hero .hw-hero .hw-slides {
     inset: auto !important;
