@@ -263,6 +263,6 @@ export const resultsTitle = (f) => {
   const bits = []
   if (f.bhk) bits.push(/bhk|studio/i.test(f.bhk) ? f.bhk : `${f.bhk} BHK`)
   bits.push(f.type ? (TYPE_LABELS[norm(f.type)] || f.type) : 'Properties')
-  const where = f.locality || f.city || (String(f.category).toLowerCase() === 'dubai' ? 'Dubai' : 'Gurgaon')
+  const where = f.locality || f.city || (String(f.category).toLowerCase() === 'dubai' ? 'Dubai' : 'Chandigarh')
   return `${bits.join(' ')} in ${where}`
 }

@@ -161,10 +161,8 @@ export default function TrendingProjects({
         .slice(0, 8)
     : [];
 
-  const displayProperties =
-    filteredProperties.length >= 4
-      ? filteredProperties
-      : fallbackProperties;
+  // real listings only — the section is hidden when there are none
+  const displayProperties = filteredProperties;
 
 
   /* =====================================================
@@ -545,7 +543,7 @@ export default function TrendingProjects({
 
   // Homepage sections in this column, in display order (see SECTION_ORDER)
   const blocks = {
-    trending: (
+    trending: displayProperties.length > 0 && (
       <>
         {/* =================================================
             SECTION HEADER
