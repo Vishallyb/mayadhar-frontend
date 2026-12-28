@@ -5,15 +5,16 @@ import { AmenityIcon, DEFAULT_AMENITIES } from "../data/amenities";
 import { placeOf, findLocality, findCity } from "../data/locations";
 import "./propertyDetail.css";
 import { propertyUrl } from "../utils/slug";
+import { WHATSAPP_NUMBER } from "../data/contactInfo";
 import { applyMeta, propertyMeta } from "../utils/seo";
 import { typesOf } from "../utils/propertySearch";
 import { belongsTo, propertiesOf, developerUrl } from "../data/developers";
 import LeadPopup from "../components/LeadPopup";
 
 // Contact numbers used across the site
-const PHONE = "8725060708";
-const PHONE_DISPLAY = "+91 87250 60708";
-const WHATSAPP = "918725060708";
+const PHONE = "+918725060708";
+const PHONE_DISPLAY = "8725-06-07-08";
+const WHATSAPP = WHATSAPP_NUMBER;
 
 /* ---------------------------------------------------------------
    Small helpers
@@ -451,6 +452,7 @@ export default function PropertyDetailPage() {
 
   return (
     <div className="pd-page" style={brandTheme(p.brandColor)}>
+      {p.draft && <div style={{ position: "sticky", top: 0, zIndex: 9999, background: "#991b1b", color: "#fff", textAlign: "center", padding: "8px 12px", fontWeight: 700, fontSize: 13 }}>DRAFT PREVIEW — only you can see this page. Publish it in Admin → Properties to make it live.</div>}
 
       {/* sticky brand bar: developer logo + sections */}
       <div className="pd-bar">

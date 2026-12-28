@@ -77,6 +77,7 @@ export const configHint = (type) =>
       : 'e.g. 3 & 4 BHK'
 
 export const emptyProperty = {
+  draft: false,
   category: 'trending',
   title: '',
   slug: '',
@@ -129,6 +130,7 @@ export const emptyProperty = {
 
 // Only these fields are sent to the API
 export const toPayload = (f) => ({
+  draft: !!f.draft,
   category: f.category,
   title: f.title.trim(),
   slug: slugify(f.slug || f.title),

@@ -30,7 +30,7 @@ export default function Blog() {
 
   useEffect(() => applyMeta({
     title: "Real Estate Insights | Mayadhar Estate Blog",
-    description: "Property news, market insights, investment ideas and practical guides for Gurgaon and Delhi NCR.",
+    description: "Property news, market insights, investment ideas and practical guides for Mohali, Chandigarh and Punjab.",
     url: window.location.origin + "/blog",
   }), []);
 
@@ -60,7 +60,7 @@ export default function Blog() {
 
           <p>
             Stay informed with property news, market insights, investment ideas
-            and practical guides for Gurgaon and Delhi NCR.
+            and practical guides for Mohali, Chandigarh and Punjab.
           </p>
         </div>
       </section>
@@ -76,7 +76,7 @@ export default function Blog() {
                 </div>
 
                 <h2>
-                  What’s happening in <span>NCR real estate.</span>
+                  What’s happening in <span>Punjab real estate.</span>
                 </h2>
               </div>
 

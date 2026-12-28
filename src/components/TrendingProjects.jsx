@@ -5,6 +5,7 @@ import PropertyCard from "./PropertyCard";
 
 import './trendingProjects.css'
 import { propertyUrl, currentPropertyLink } from "../utils/slug";
+import { WHATSAPP_NUMBER } from "../data/contactInfo";
 import BannerLink from "./BannerLink";
 import { brandedFeatureContent } from "../data/brandedFeature";
 import { DEFAULT_HEADINGS, HeadingText } from "../data/homeHeadings";
@@ -200,7 +201,7 @@ export default function TrendingProjects({
      WHATSAPP
   ===================================================== */
 
-  const whatsappNumber = "918725060708";
+  const whatsappNumber = WHATSAPP_NUMBER;
 
 
   const getWhatsAppUrl = (property) => {

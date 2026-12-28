@@ -3,29 +3,40 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import API from "../utils/api";
 import TestimonialCards from "../components/TestimonialCards";
-import leaderPlaceholder from "../images/team-placeholder.svg";
+import sanjayRana from "../images/sanjay-rana.jpeg";
+import maanvenderChauhan from "../images/maanvender-chauhan.jpeg";
 
 const GOLD = "#D4AF37";
 const GOLD_DARK = "#9A7418";
 const BLACK = "#090909";
 const CREAM = "#F7F5EF";
 
-const leaderImages = [leaderPlaceholder, leaderPlaceholder, leaderPlaceholder, leaderPlaceholder];
 
-const values = [
-  ["01", "Integrity", "We build relationships through honest guidance and responsible advice."],
-  ["02", "Accountability", "We stay involved and take responsibility throughout the property journey."],
-  ["03", "Professionalism", "Experienced, informed and focused on delivering a smooth experience."],
-  ["04", "Customer First", "Your requirements, priorities and long-term goals remain at the centre."],
-  ["05", "Transparency", "Clear communication and straightforward property guidance at every step."],
-  ["06", "Improvement", "We continuously improve our market knowledge and client experience."],
+const defines = [
+  ["01", "Expertise", "Deep market understanding and a commitment to identifying meaningful opportunities. We study projects, locations, developers and pricing closely, so our advice rests on evidence — not noise."],
+  ["02", "Trust", "Transparency, honesty and putting our clients' interests first. Clear information, verified details and straight answers, even when the straight answer is “wait” or “walk away.”"],
+  ["03", "Personal Guidance", "Professional service with a friendly, approachable touch. You will never be treated as a lead in a spreadsheet. We listen first, understand what you are truly looking for, and then guide you accordingly."],
+  ["04", "Beyond Transactions", "Building lasting relationships rather than simply closing deals. Our work does not end at registration. We remain a call away — for the next decision, the next opportunity, the next chapter."],
+];
+
+const services = [
+  ["01", "Residential Advisory", "Homes, apartments, villas, floors and residential plots across the Tricity — matched to your family, your lifestyle and your budget."],
+  ["02", "Commercial Advisory", "Retail spaces, offices, shop-cum-offices and commercial plots for businesses and investors seeking the right address for growth."],
+  ["03", "Investment Guidance", "Opportunity identification backed by location study, developer track record, approval status and pricing analysis — so you invest with clarity, not speculation."],
+  ["04", "End-to-End Support", "From shortlisting and site visits to negotiation, documentation and registration, we walk with you through every step of the journey."],
+];
+
+const steps = [
+  ["01", "Listen", "We begin with your aspirations, constraints and timeline, not with a list of properties."],
+  ["02", "Understand", "We study your requirement against the market: locations, projects, approvals and true pricing."],
+  ["03", "Guide", "We present verified options with honest pros and cons, and accompany you on site visits."],
+  ["04", "Decide Together", "No pressure, no rush. We help you weigh the decision until it feels right."],
+  ["05", "Stand By You", "Through negotiation, paperwork and registration — and long after, as your real estate partner."],
 ];
 
 const leaders = [
-  { name: "Team Member 1", role: "Founder & CEO", text: "Short introduction of the team member goes here." },
-  { name: "Team Member 2", role: "Founder & CMO", text: "Short introduction of the team member goes here." },
-  { name: "Team Member 3", role: "Manager", text: "Short introduction of the team member goes here." },
-  { name: "Team Member 4", role: "Manager", text: "Short introduction of the team member goes here." },
+  { name: "Mr. Sanjay Rana", role: "Founder", image: sanjayRana },
+  { name: "Mr. Maanvender Chauhan", role: "Designated Partner", image: maanvenderChauhan },
 ];
 
 
@@ -63,85 +74,34 @@ export default function About() {
         <div className="about-container about-hero-inner">
 
           <div className="about-kicker">
-            TRUSTED REAL ESTATE CONSULTANTS
+            MAYADHAR ESTATE
           </div>
 
           <h1>
-            Real Estate,
+            Beyond Property.
             <br />
-            <span>Guided With Wisdom.</span>
+            <span>Towards Possibility.</span>
           </h1>
 
           <p>
-            With 20 years of experience, we help clients make confident property
-            decisions across the Tricity region of Punjab, including Mohali, as
-            well as Gurugram and Noida in the NCR.
+            Rooted in Values. Guided by Wisdom. Built on Trust.
           </p>
 
           <div className="about-hero-actions">
 
-            <a
-              href="/contact/"
-              className="about-btn about-btn-gold"
-            >
-              Talk to an Expert
-            </a>
-
-            {/* 
-            <a
-              href="/properties/"
-              className="about-btn about-btn-light"
-            >
+            <a href="/search" className="about-btn about-btn-gold">
               Explore Properties
             </a>
-            */}
 
-          </div>
+            <a href="/contact" className="about-btn about-btn-light">
+              Talk to Us
+            </a>
 
-          {/* 
-          <div className="hero-scroll-label">
-            SCROLL TO DISCOVER <span>↓</span>
-          </div>
-          */}
-
-        </div>
-
-      </section>
-
-
-      {/* =========================================================
-          STATS
-      ========================================================= */}
-
-      {/*
-      <section className="about-stats-wrap">
-
-        <div className="about-container about-stats">
-
-          <div>
-            <strong>2016</strong>
-            <span>Established</span>
-          </div>
-
-          <div>
-            <strong>1,600+</strong>
-            <span>Residential Projects</span>
-          </div>
-
-          <div>
-            <strong>900+</strong>
-            <span>Commercial Projects</span>
-          </div>
-
-          <div>
-            <strong>NCR</strong>
-            <span>Market Focus</span>
           </div>
 
         </div>
 
       </section>
-      */}
 
 
       {/* =========================================================
@@ -160,78 +120,49 @@ export default function About() {
             />
 
             <div className="image-overlay-card">
-
               <span>20 YEARS OF EXPERIENCE</span>
-
               <strong>Mayadhar Estate</strong>
-
-              <small>
-                Real Estate Consultants
-              </small>
-
+              <small>Real Estate Consultants</small>
             </div>
 
-            <div className="image-corner-number">
-              01
-            </div>
+            <div className="image-corner-number">01</div>
 
           </div>
 
 
           <div className="about-copy">
 
-            <div className="about-eyebrow">
-              WHO WE ARE
-            </div>
+            <div className="about-eyebrow">WHO WE ARE</div>
 
             <h2>
               About <span>Mayadhar Estate</span>
             </h2>
 
             <p>
-              At Mayadhar Estate, we are trusted real estate professionals with
-              20 years of experience in helping clients make confident property
-              decisions. We serve the Tricity region of Punjab, including
-              Mohali, as well as Gurugram and Noida in the NCR.
+              At Mayadhar Estate, we believe real estate is more than buying,
+              selling or investing in property. It is about understanding
+              aspirations, recognising opportunities and helping people build
+              their futures.
             </p>
 
             <p>
-              Our approach is built on transparency, responsibility and a
-              strong understanding of the real estate industry. We believe in
-              earning our clients' trust through honest guidance and dedicated
-              service.
+              A home is where a family's story unfolds. An investment is where
+              a future takes shape. A commercial space is where an ambition
+              finds its address. Behind every property decision is a life
+              decision — and that is exactly how we approach our work.
             </p>
 
             <p>
-              Whether you are looking to make a property investment or explore
-              real estate opportunities, our experienced team is committed to
-              helping you make informed decisions and get the most out of your
-              investment. Our clients' trust and growth will always remain our
-              first priority.
+              With 20 years of experience, we serve homebuyers, investors and
+              businesses across the Tricity region of Punjab — Chandigarh,
+              Mohali and Panchkula — and in Gurugram and Noida in the NCR, with
+              deep local knowledge, verified information and guidance that puts
+              your interests first, always.
             </p>
 
-            <div className="about-points">
-
-              <div>
-                <b>✓</b>
-                Expert property guidance
-              </div>
-
-              <div>
-                <b>✓</b>
-                Market-focused recommendations
-              </div>
-
-              <div>
-                <b>✓</b>
-                Residential & commercial expertise
-              </div>
-
-              <div>
-                <b>✓</b>
-                Support throughout the journey
-              </div>
-
+            <div className="about-company">
+              <div><span>Business name</span><b>Mayadhar Estate LLP</b></div>
+              <div><span>GST Number</span><b>GSTIN-03ACJFM6118L1Z3</b></div>
             </div>
 
           </div>
@@ -242,30 +173,32 @@ export default function About() {
 
 
       {/* =========================================================
-          MISSION & VISION
+          MEANING + PHILOSOPHY — open two-column text
       ========================================================= */}
 
       <section className="about-section about-values">
 
         <div className="about-container">
 
-          <div
-            className="values-grid"
-            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}
-          >
+          <div className="values-grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}>
 
             <article className="value-card">
               <div className="value-top">
                 <span>01</span>
                 <i>↗</i>
               </div>
-              <h3>Our Mission</h3>
+              <h3>The Meaning of Mayadhar</h3>
               <p>
-                Our mission is to provide reliable and transparent real estate
-                guidance, helping clients make informed property decisions with
-                confidence. We aim to build lasting relationships through
-                responsible service, industry experience and a commitment to our
-                clients' growth.
+                The name Mayadhar draws inspiration from the Sanskrit words
+                Māyā and Dhara — the manifest world, and that which holds or
+                carries it.
+              </p>
+              <p>
+                It represents the world of possibilities, spaces and legacies
+                we help create. Every plot of land, every home, every address
+                carries a possibility within it. Our work is to help you see
+                that possibility clearly — and to hold your trust with the same
+                steadiness the name promises.
               </p>
             </article>
 
@@ -274,12 +207,25 @@ export default function About() {
                 <span>02</span>
                 <i>↗</i>
               </div>
-              <h3>Our Vision</h3>
+              <h3>Our Philosophy</h3>
               <p>
-                Our vision is to become a trusted name in the real estate
-                industry by consistently delivering honest guidance, building
-                long-term client relationships and helping individuals achieve
-                their property and investment goals.
+                Inspired by the philosophies of Shiva, Shakti and the Siddha
+                traditions, we embrace the pursuit of wisdom, mastery and
+                excellence.
+              </p>
+              <p>
+                Shiva represents stillness, clarity and the unshakeable
+                foundation. Shakti represents energy, creation and movement.
+                Together, they reflect what great real estate decisions
+                require: a calm, clear mind and the energy to act at the right
+                moment.
+              </p>
+              <p>
+                Siddha signifies accomplishment and perfection. We aspire to be
+                the Siddhas of our industry — through knowledge, experience,
+                dedication and integrity. Mastery, for us, is not a claim. It
+                is a practice, refined with every client, every site visit and
+                every decision we help you make.
               </p>
             </article>
 
@@ -291,68 +237,115 @@ export default function About() {
 
 
       {/* =========================================================
-          VALUES
+          WHAT DEFINES US — numbered rows
       ========================================================= */}
 
-      <section className="about-section about-values">
-
+      <section className="about-section ab-rows-sec">
         <div className="about-container">
 
           <div className="about-heading-center">
-
-            <div className="about-eyebrow">
-              OUR CORE VALUES
-            </div>
-
+            <div className="about-eyebrow">WHAT DEFINES US</div>
             <h2>
-              Principles that shape <span>Mayadhar Estate.</span>
+              The principles behind <span>every recommendation.</span>
             </h2>
-
-            <p>
-              Integrity, accountability, professionalism and a customer-first
-              approach at every step.
-            </p>
-
           </div>
 
-
-          <div className="values-grid">
-
-            {values.map(([num, title, text]) => (
-
-              <article
-                className="value-card"
-                key={title}
-              >
-
-                <div className="value-top">
-
-                  <span>
-                    {num}
-                  </span>
-
-                  <i>
-                    ↗
-                  </i>
-
-                </div>
-
-                <h3>
-                  {title}
-                </h3>
-
-                <p>
-                  {text}
-                </p>
-
-              </article>
-
+          <div className="ab-rows">
+            {defines.map(([num, title, text]) => (
+              <div className="ab-row" key={title}>
+                <span className="ab-row-num">{num}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
             ))}
-
           </div>
 
         </div>
+      </section>
 
+
+      {/* =========================================================
+          WHAT WE DO — dark band, four columns
+      ========================================================= */}
+
+      <section className="about-section ab-dark">
+        <div className="about-container">
+
+          <div className="about-heading-center">
+            <div className="about-eyebrow">WHAT WE DO</div>
+            <h2>
+              Advice that covers <span>the whole journey.</span>
+            </h2>
+          </div>
+
+          <div className="ab-cols">
+            {services.map(([num, title, text]) => (
+              <div className="ab-col" key={title}>
+                <span className="ab-col-num">{num}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* =========================================================
+          HOW WE WORK — step timeline
+      ========================================================= */}
+
+      <section className="about-section ab-steps-sec">
+        <div className="about-container">
+
+          <div className="about-heading-center">
+            <div className="about-eyebrow">HOW WE WORK</div>
+            <h2>
+              Five steps, <span>no pressure.</span>
+            </h2>
+          </div>
+
+          <ol className="ab-steps">
+            {steps.map(([num, title, text]) => (
+              <li key={title}>
+                <span className="ab-step-dot">{num}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+
+        </div>
+      </section>
+
+
+      {/* =========================================================
+          VISION + PROMISE — large quotes
+      ========================================================= */}
+
+      <section className="about-section ab-quotes-sec">
+        <div className="about-container ab-quotes">
+
+          <blockquote>
+            <small>OUR VISION</small>
+            <p>
+              To establish Mayadhar Estate as a distinguished and trusted name
+              in real estate, recognised for its integrity, expertise,
+              meaningful relationships and pursuit of excellence.
+            </p>
+          </blockquote>
+
+          <blockquote>
+            <small>OUR PROMISE</small>
+            <p>
+              We don't just help you find a property. We help you understand
+              its value, discover its possibilities and move forward with
+              confidence.
+            </p>
+          </blockquote>
+
+        </div>
       </section>
 
 
@@ -398,7 +391,7 @@ export default function About() {
                 <div className="leader-image-wrap">
 
                   <img
-                    src={leaderImages[index]}
+                    src={person.image}
                     alt={`${person.name} professional portrait`}
                   />
 
@@ -418,10 +411,6 @@ export default function About() {
                   <h3>
                     {person.name}
                   </h3>
-
-                  <p>
-                    {person.text}
-                  </p>
 
                 </div>
 
@@ -775,8 +764,73 @@ export default function About() {
         }
 
 
+        /* ---- About: section designs ---- */
+        .about-company { margin-top: 22px; padding: 18px 22px; border: 1px solid rgba(154,116,24,.35); border-left: 4px solid ${GOLD}; border-radius: 10px; background: #fffdf6; display: grid; gap: 10px; }
+        .about-company div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: baseline; font-size: 14px; }
+        .about-company span { color: ${GOLD_DARK}; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+        .about-company b { color: #111; font-weight: 700; line-height: 1.5; }
+        .about-company a { color: inherit; text-decoration: none; }
+        @media (max-width: 560px) { .about-company div { grid-template-columns: 1fr; gap: 2px; } }
+
+        .ab-rows-sec { background: ${CREAM}; }
+        .ab-rows { max-width: 980px; margin: 36px auto 0; }
+        .ab-row { display: grid; grid-template-columns: 90px 240px 1fr; gap: 24px; align-items: baseline; padding: 26px 0; border-top: 1px solid rgba(9,9,9,.14); }
+        .ab-row:last-child { border-bottom: 1px solid rgba(9,9,9,.14); }
+        .ab-row-num { font-size: 44px; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px ${GOLD_DARK}; }
+        .ab-row h3 { margin: 0; font-size: 20px; color: ${BLACK}; }
+        .ab-row p { margin: 0; color: #555; font-size: 14.5px; line-height: 1.8; }
+
+        .ab-dark { background: ${BLACK}; }
+        .ab-dark .about-heading-center h2 { color: #fff; }
+        .ab-dark .about-heading-center h2 span { color: ${GOLD}; }
+        .ab-cols { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; }
+        .ab-col { padding: 6px 28px; border-left: 1px solid rgba(212,175,55,.35); }
+        .ab-col:first-child { border-left: 0; padding-left: 0; }
+        .ab-col-num { display: block; color: ${GOLD}; font-size: 12px; font-weight: 800; letter-spacing: 2px; margin-bottom: 14px; }
+        .ab-col h3 { margin: 0 0 12px; font-size: 19px; color: #fff; }
+        .ab-col p { margin: 0; color: rgba(255,255,255,.68); font-size: 13.5px; line-height: 1.8; }
+
+        .ab-steps-sec { background: #fff; }
+        .ab-steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+        .ab-steps::before { content: ""; position: absolute; top: 25px; left: 10%; right: 10%; height: 2px; background: linear-gradient(90deg, ${GOLD}, ${GOLD_DARK}); opacity: .55; }
+        .ab-steps li { position: relative; text-align: center; padding: 0 14px; }
+        .ab-step-dot { position: relative; z-index: 1; display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: ${BLACK}; color: ${GOLD}; font-weight: 800; font-size: 14px; border: 3px solid #fff; box-shadow: 0 0 0 1.5px ${GOLD}; }
+        .ab-steps h3 { margin: 18px 0 8px; font-size: 18px; color: ${BLACK}; }
+        .ab-steps p { margin: 0; color: #666; font-size: 13.5px; line-height: 1.75; }
+
+        .ab-quotes-sec { background: linear-gradient(135deg, #fbf3da 0%, ${CREAM} 60%); }
+        .ab-quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+        .ab-quotes blockquote { margin: 0; position: relative; padding-top: 38px; }
+        .ab-quotes blockquote::before { content: "“"; position: absolute; top: -22px; left: -4px; font-size: 110px; line-height: 1; font-family: Georgia, serif; color: ${GOLD}; opacity: .8; }
+        .ab-quotes small { display: block; font-size: 11px; font-weight: 800; letter-spacing: 2.5px; color: ${GOLD_DARK}; margin-bottom: 14px; }
+        .ab-quotes p { margin: 0; font-size: 24px; line-height: 1.5; font-weight: 600; color: ${BLACK}; font-family: Georgia, "Times New Roman", serif; }
+
+        @media (max-width: 980px) {
+          .ab-row { grid-template-columns: 70px 1fr; }
+          .ab-row p { grid-column: 2; }
+          .ab-cols { grid-template-columns: 1fr 1fr; row-gap: 34px; }
+          .ab-col:nth-child(3) { border-left: 0; padding-left: 0; }
+          .ab-steps { grid-template-columns: 1fr; row-gap: 26px; }
+          .ab-steps::before { top: 0; bottom: 0; left: 25px; right: auto; width: 2px; height: auto; }
+          .ab-steps li { text-align: left; padding: 0 0 0 76px; }
+          .ab-step-dot { position: absolute; left: 0; top: 0; }
+          .ab-quotes { grid-template-columns: 1fr; gap: 44px; }
+        }
+        @media (max-width: 560px) {
+          .ab-row { grid-template-columns: 1fr; gap: 8px; }
+          .ab-row p { grid-column: auto; }
+          .ab-cols { grid-template-columns: 1fr; }
+          .ab-col, .ab-col:first-child { border-left: 0; padding-left: 0; border-top: 1px solid rgba(212,175,55,.35); padding-top: 22px; }
+          .ab-col:first-child { border-top: 0; padding-top: 0; }
+          .ab-quotes p { font-size: 20px; }
+        }
+
         .about-hero-actions {
-          display: none;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 14px;
+          margin-top: 30px;
         }
 
 
@@ -1225,6 +1279,8 @@ export default function About() {
         }
 
 
+        .value-card p + p { margin-top: 12px; }
+
         .value-card p {
           margin: 0;
 
@@ -1270,9 +1326,10 @@ export default function About() {
         .leaders-grid {
           display: grid;
 
-          grid-template-columns: repeat(4,1fr);
+          grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
+          justify-content: start;
 
-          gap: 16px;
+          gap: 24px;
         }
 
 
@@ -1314,6 +1371,7 @@ export default function About() {
           display: block;
 
           object-fit: cover;
+          object-position: center top;
 
           filter: saturate(.88);
 

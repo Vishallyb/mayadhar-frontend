@@ -308,9 +308,9 @@ export default function TermsAndConditions() {
                 </a>
                 )}
 
-                <a href="tel:8725060708">
+                <a href="tel:+918725060708">
                   <small>PHONE</small>
-                  +91 87250 60708
+                  8725-06-07-08
                 </a>
 
                 <div>

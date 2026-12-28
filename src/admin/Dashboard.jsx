@@ -356,7 +356,7 @@ export default function Dashboard() {
     try {
       const [s, p, e, b, l, o, sn, rc, bl, ts, dv, sp] = await Promise.all([
         API.get('/admin/stats').catch(() => ({ data: {} })),
-        API.get('/properties'),
+        API.get('/properties?includeDrafts=1'),
         API.get('/enquiries').catch(() => ({ data: [] })),
         API.get('/banners'),
         API.get('/locations'),

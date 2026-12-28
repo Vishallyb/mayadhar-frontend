@@ -14,7 +14,7 @@ function CardLink({ link, className, children }) {
   return <Link to={to.startsWith("/") ? to : `/${to}`} className={className}>{children}</Link>;
 }
 
-const WHATSAPP_NUMBER = "918725060708";
+import { WHATSAPP_NUMBER } from "../data/contactInfo";
 const whatsappUrl = (r) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi, I am interested in ${r.title}. Please share more details.`)}`;
 

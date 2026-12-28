@@ -147,17 +147,19 @@ function PropertyForm({ initial, editingId, counts, onSaved, onCancel, typeOptio
   const errorFor = (k) => touched && !String(f[k] || '').trim() ? 'Required' : null
   const isUploading = () => document.querySelector('.hwp .hwu-busy')
 
-  const save = async (e) => {
+  // asDraft: saved but hidden from the website; needs only a project name. Otherwise it goes live.
+  const save = async (e, asDraft = false) => {
     e.preventDefault()
+    const need = asDraft ? missing.filter(([k]) => k === 'title') : missing
     setTouched(true); setErr('')
     if (isUploading()) return setErr('Please wait — photos are still uploading.')
-    if (missing.length) { window.scrollTo({ top: 0, behavior: 'smooth' }); return setErr(`Please fill: ${missing.map(m => m[1]).join(', ')}`) }
+    if (need.length) { window.scrollTo({ top: 0, behavior: 'smooth' }); return setErr(`Please fill: ${need.map(m => m[1]).join(', ')}`) }
     setSaving(true)
     try {
-      const payload = toPayload(f)
+      const payload = { ...toPayload(f), draft: asDraft }
       if (editingId) await API.put(`/properties/${editingId}`, payload)
       else await API.post('/properties', payload)
-      onSaved(editingId ? 'updated' : 'added', payload.title, payload.category)
+      onSaved(editingId ? 'updated' : 'added', payload.title, payload.category, asDraft)
     } catch (e) {
       setErr(errorOf(e, 'Could not save the property'))
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -525,9 +527,16 @@ function PropertyForm({ initial, editingId, counts, onSaved, onCancel, typeOptio
               return <li key={k} className={ok ? 'ok' : ''}>{ok ? '✓' : '○'} {label}</li>
             })}
           </ul>
-          <button className="hwa-btn hwa-btn-gold" disabled={saving}>
-            {saving ? <><Spinner /> Saving…</> : editingId ? 'Save changes' : 'Publish property'}
+          {/* two ways to save: live on the website, or a private draft */}
+          <button type="submit" className="hwa-btn hwa-btn-gold" disabled={saving}>
+            {saving ? <><Spinner /> Saving…</> : editingId && !initial.draft ? 'Save changes' : 'Publish property'}
           </button>
+          <button type="button" className="hwa-btn hwp-draft-btn" disabled={saving} onClick={e => save(e, true)}>
+            {editingId && !initial.draft ? 'Move to draft' : 'Save as draft'}
+          </button>
+          <p className="hwp-draft-note">
+            {f.draft || !editingId ? 'Draft = saved here, not shown on the website. Only a project name is needed.' : 'Move to draft hides it from the website until you publish again.'}
+          </p>
           <button type="button" className="hwp-cancel" onClick={onCancel}>Cancel</button>
         </div>
       </aside>
@@ -620,11 +629,21 @@ export default function PropertyManager({ properties, loaded = true, onChange, i
     setMode({ key: p.id, initial: toForm(p) })
     window.scrollTo(0, 0)
   }
-  const saved = (action, title, category) => {
+  const saved = (action, title, category, draft) => {
     setMode('list')
-    setNotice(`“${title}” ${action}. It now appears in: ${categoryById(category).shows}`)
+    setNotice(draft ? `“${title}” saved as a draft. It is NOT on the website yet — open it and press “Publish property” when it is ready.` : `“${title}” ${action} and live. It now appears in: ${categoryById(category).shows}`)
     onChange()
     window.scrollTo(0, 0)
+  }
+  // one click: live property → draft (hidden from the website), or draft → live
+  const toggleDraft = async (p) => {
+    const toDraft = !p.draft
+    if (!window.confirm(toDraft ? `Move “${p.title}” to drafts? It will disappear from the website until you publish it again.` : `Publish “${p.title}”? It will go live on the website.`)) return
+    try {
+      await API.put(`/properties/${p.id}`, { draft: toDraft })
+      setNotice(toDraft ? `“${p.title}” moved to drafts — it is no longer on the website.` : `“${p.title}” is now live on the website.`)
+      onChange()
+    } catch (e) { alert(errorOf(e, 'Could not update')) }
   }
   const remove = async (p) => {
     if (!window.confirm(`Delete “${p.title}”? It will be removed from the website.`)) return
@@ -746,7 +765,7 @@ export default function PropertyManager({ properties, loaded = true, onChange, i
         }}
         badges={p => {
           const c = categoryById(p.category)
-          return [{ text: `${c.icon} ${c.label}`, tone: 'dark' }, p.rera !== false && { text: 'RERA', tone: 'green' }]
+          return [p.draft && { text: '📝 DRAFT — not live', tone: 'red' }, { text: `${c.icon} ${c.label}`, tone: 'dark' }, p.rera !== false && { text: 'RERA', tone: 'green' }]
         }}
         columns={[
           { label: 'Location', render: p => { const pl = placeOf(p); return <span className="hwl-ellipsis" title={p.location}>{pl.locality ? <><b>{pl.locality}</b><br /><span className="muted">{pl.city}</span></> : p.location}</span> } },
@@ -757,6 +776,7 @@ export default function PropertyManager({ properties, loaded = true, onChange, i
         actions={p => [
           { label: 'Edit', icon: Icon.edit, onClick: openEdit, primary: true },
           { label: 'View', icon: Icon.external, href: propertyUrl(p) },
+          { label: p.draft ? 'Publish' : 'Draft', icon: p.draft ? Icon.check : Icon.eye, onClick: toggleDraft },
           { label: 'Delete', icon: Icon.trash, onClick: remove, danger: true },
         ]}
         searchText={p => `${p.title} ${p.location} ${p.developer} ${p.bhk} ${p.type} ${p.locality || ''}`}

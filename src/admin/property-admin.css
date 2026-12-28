@@ -156,7 +156,7 @@
 .hwp-add:hover { background: #fffaeb; }
 
 /* ---------- side: preview + actions ---------- */
-.hwp-side { position: sticky; top: 16px; }
+.hwp-side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; padding-bottom: 4px; }
 .hwp-preview { display: grid; gap: 14px; }
 .hwp-side-title { font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #9A7418; }
 
@@ -283,3 +283,6 @@
 .hwp-type:hover { border-color: #d9c78a; }
 .hwp-type.on { border-color: #D4AF37; background: #fffaeb; color: #111; box-shadow: 0 0 0 2px rgba(212,175,55,.15); }
 .hwp-type.main { background: #111; border-color: #111; color: #E8C766; }
+.hwp-draft-btn { width: 100%; justify-content: center; background: #fff; color: #111; border: 1.5px solid #d9d3c0; }
+.hwp-draft-btn:hover:not(:disabled) { border-color: #b8860b; background: #fffaf0; }
+.hwp-draft-note { margin: 2px 0 0; font-size: 12px; color: #6b7280; text-align: center; line-height: 1.4; }

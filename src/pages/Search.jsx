@@ -7,6 +7,7 @@ import LeadPopup from "../components/LeadPopup";
 import { CITIES, localitiesOf } from "../data/locations";
 import { SEARCH_CITIES } from "../data/searchOptions";
 import { propertyUrl } from "../utils/slug";
+import { WHATSAPP_NUMBER } from "../data/contactInfo";
 import { applyMeta } from "../utils/seo";
 import { loadSeoPages, seoPageParams, sameSearch } from "../utils/seoPages";
 import {
@@ -185,7 +186,7 @@ export default function Search({ seoPage = null }) {
      WHATSAPP
   ===================================================== */
 
-  const whatsappNumber = "919999999999";
+  const whatsappNumber = WHATSAPP_NUMBER;
 
   const getWhatsAppUrl = (property) => {
     const title =
@@ -591,10 +592,10 @@ export default function Search({ seoPage = null }) {
               </div>
 
               <a
-                href="tel:8725060708"
+                href="tel:+918725060708"
                 className="expert-call"
               >
-                Call +91 87250 60708
+                Call 8725-06-07-08
               </a>
 
             </div>

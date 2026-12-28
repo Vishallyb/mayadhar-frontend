@@ -1,7 +1,7 @@
 import { useState } from "react";
 import API from "../utils/api";
 import Header from "../components/Header";
-import { CONTACT_EMAIL, OFFICE_ADDRESS } from '../data/contactInfo'
+import { CONTACT_EMAIL, OFFICE_ADDRESS, WHATSAPP_URL } from '../data/contactInfo'
 import Footer from "../components/Footer";
 
 const GOLD = "#D4AF37";
@@ -128,8 +128,8 @@ export default function Contact() {
                 <div>
                   <span>Call Us</span>
 
-                  <a href="tel:8725060708">
-                    +91 87250 60708
+                  <a href="tel:+918725060708">
+                    8725-06-07-08
                   </a>
                 </div>
               </div>
@@ -230,7 +230,7 @@ export default function Contact() {
             {/* WHATSAPP */}
 
             <a
-              href="https://wa.me/918725060708"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="contact-whatsapp"
@@ -445,7 +445,7 @@ export default function Contact() {
           </div>
 
           <a
-            href="tel:8725060708"
+            href="tel:+918725060708"
             className="bottom-call-btn"
           >
             Call Us Today
