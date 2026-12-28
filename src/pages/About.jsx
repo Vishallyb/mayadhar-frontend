@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import API from "../utils/api";
+import { PHONE_TEL } from "../data/contactInfo";
 import TestimonialCards from "../components/TestimonialCards";
 import sanjayRana from "../images/sanjay-rana.jpeg";
 import maanvenderChauhan from "../images/maanvender-chauhan.jpeg";
@@ -93,7 +94,7 @@ export default function About() {
               Explore Properties
             </a>
 
-            <a href="/contact" className="about-btn about-btn-light">
+            <a href={PHONE_TEL} className="about-btn about-btn-light">
               Talk to Us
             </a>
 
@@ -1352,6 +1353,10 @@ export default function About() {
           box-shadow: 0 20px 45px rgba(0,0,0,.08);
         }
 
+
+        .leader-image-wrap { height: auto !important; aspect-ratio: 4 / 5; }
+        .leader-image-wrap img { object-position: center top !important; }
+        .leader-card:hover .leader-image-wrap img { transform: none !important; }
 
         .leader-image-wrap {
           height: 310px;
